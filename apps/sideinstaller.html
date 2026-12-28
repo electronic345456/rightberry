@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SideInstaller の紹介と導入方法 | RightBerry</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #111827;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.12);
+        --border: #1f2937;
+        --code-bg: #020617;
+        --warn-bg: rgba(245, 158, 11, 0.12);
+        --warn-border: #f59e0b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Noto Sans JP",
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.78;
+      }
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 24px 20px 64px;
+      }
+      .back {
+        display: inline-block;
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.9rem;
+        margin-bottom: 14px;
+      }
+      .back:hover {
+        text-decoration: underline;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 18px;
+        margin-bottom: 22px;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .badge {
+        font-size: 0.78rem;
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 600;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.9rem;
+      }
+      .lead {
+        margin: 0;
+        color: var(--muted);
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .links a {
+        color: var(--accent);
+        text-decoration: none;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 0.88rem;
+      }
+      .links a:hover {
+        border-color: var(--accent);
+      }
+      nav.toc {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 22px;
+      }
+      nav.toc strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.9rem;
+      }
+      nav.toc a {
+        display: inline-block;
+        margin-right: 14px;
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      nav.toc a:hover {
+        text-decoration: underline;
+      }
+      section {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 18px;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 1.32rem;
+      }
+      h3 {
+        margin: 18px 0 8px;
+        font-size: 1.06rem;
+      }
+      ul,
+      ol {
+        padding-left: 22px;
+        margin: 8px 0;
+      }
+      li {
+        margin-bottom: 8px;
+      }
+      a {
+        color: var(--accent);
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin-top: 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 520px;
+        font-size: 0.92rem;
+      }
+      th,
+      td {
+        border: 1px solid var(--border);
+        padding: 10px 12px;
+        text-align: left;
+      }
+      th {
+        background: rgba(56, 189, 248, 0.08);
+        color: var(--text);
+        font-weight: 600;
+      }
+      .req-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 10px 0 12px;
+      }
+      .store-btn {
+        display: inline-block;
+        text-decoration: none;
+        background: var(--accent-soft);
+        color: var(--accent);
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        font-weight: 600;
+      }
+      .store-btn:hover {
+        background: rgba(56, 189, 248, 0.2);
+      }
+      pre {
+        background: var(--code-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px;
+        overflow-x: auto;
+        margin: 10px 0 0;
+        font-size: 0.88rem;
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      .copy-btn {
+        margin-top: 8px;
+        background: var(--accent);
+        color: #06202a;
+        border: 0;
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .note {
+        border-left: 4px solid var(--accent);
+        background: var(--accent-soft);
+        padding: 12px 14px;
+        border-radius: 6px;
+        margin: 14px 0;
+        font-size: 0.93rem;
+      }
+      .warn {
+        border-left: 4px solid var(--warn-border);
+        background: var(--warn-bg);
+        padding: 12px 14px;
+        border-radius: 6px;
+        margin: 14px 0;
+        font-size: 0.93rem;
+      }
+      footer {
+        color: var(--muted);
+        font-size: 0.82rem;
+        text-align: center;
+        margin-top: 40px;
+        border-top: 1px solid var(--border);
+        padding-top: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <a class="back" href="../index.html">← ホームに戻る</a>
+
+      <header>
+        <div class="meta">
+          <span class="badge">iOS / iPadOS</span>
+          <span class="badge">オープンソース</span>
+          <span class="badge">更新日: 2026-12-28</span>
+        </div>
+        <h1>SideInstaller</h1>
+        <p class="lead">
+          PCやMacを使わずに iPhone / iPad 単体でサイドロード環境の導入や .ipa
+          の署名・インストールを行えるオープンソースのiOS向けツールです。
+        </p>
+        <div class="links">
+          <a
+            href="https://github.com/FrizzleM/SideInstaller"
+            target="_blank"
+            rel="noopener"
+            >GitHub (FrizzleM/SideInstaller) →</a
+          >
+          <a href="https://sideinstaller.net/" target="_blank" rel="noopener"
+            >公式サイト (sideinstaller.net) →</a
+          >
+        </div>
+      </header>
+
+      <nav class="toc">
+        <strong>目次</strong>
+        <a href="#overview">1. 概要</a>
+        <a href="#features">2. 主な機能</a>
+        <a href="#versions">3. 対応バージョン一覧</a>
+        <a href="#install">4. 導入方法</a>
+        <a href="#usage">5. 基本的な使い方</a>
+        <a href="#risks">6. 注意点・リスク</a>
+      </nav>
+
+      <main>
+        <section id="overview">
+          <h2>1. 概要</h2>
+          <p>
+            従来は PC 側のツール（AltServer や iLoader など）と USB
+            接続が必要になりがちだったペアリング・署名・導入の工程を、端末側で完結させる狙いで作られています。
+          </p>
+        </section>
+
+        <section id="features">
+          <h2>2. 何ができるか（主な機能）</h2>
+
+          <h3>サイドロード基盤の導入</h3>
+          <ul>
+            <li>
+              <strong>SideStore</strong> のダウンロード・署名・インストール
+            </li>
+            <li>
+              <strong>LiveContainer + SideStore</strong> の導入（無料 Apple ID
+              の「3アプリ上限」を回避しやすい構成）
+            </li>
+            <li>
+              <strong>AltStore</strong
+              >（ペアリングファイル関連の扱いを含む案内）や
+              <strong>Madeira</strong> などの対応項目
+            </li>
+          </ul>
+
+          <h3>カスタム .ipa の導入</h3>
+          <ul>
+            <li>
+              ファイルアプリから選んだ
+              <code>.ipa</code> や指定したリンクをもとに署名・インストール
+            </li>
+          </ul>
+
+          <h3>証明書・ペアリング管理</h3>
+          <ul>
+            <li>
+              開発者証明書・App ID・ペアリングファイルの確認や失効処理、複数
+              Apple ID の管理
+            </li>
+          </ul>
+
+          <h3>ローカル志向の設計</h3>
+          <ul>
+            <li>
+              ソースコードが公開されており、署名やペアリング処理を端末内で完結させる方針がうたわれています。
+            </li>
+          </ul>
+        </section>
+
+        <section id="versions">
+          <h2>3. 対応バージョン一覧</h2>
+
+          <h3>iOS 27.0 以降（iPadOS 27.0 以降）</h3>
+          <ul>
+            <li>
+              <strong>PC不要・完全端末単体</strong>での動作に対応しています。
+            </li>
+            <li>
+              ペアリングファイルの生成から署名・インストールまで、すべて iPhone
+              / iPad 本体だけで完結します。
+            </li>
+          </ul>
+
+          <h3>iOS 17.4 〜 iOS 26 系</h3>
+          <ul>
+            <li>
+              動作自体は対応していますが、事前に
+              PC（または別の対応環境）で作成したペアリングファイル（<code>RPPairing</code>ファイル）が必要です。
+            </li>
+            <li>
+              ペアリングファイルさえ端末に用意して読み込ませれば、それ以降のアプリ署名やインストールは単体で行えます。
+            </li>
+          </ul>
+          <div class="note">
+            <strong>補足：</strong> かつてのバージョンでは iOS 17.4〜17.7
+            が弾かれる不具合がありましたが、アップデートで修正されています。
+          </div>
+
+          <h3>iOS 17.3 以前</h3>
+          <ul>
+            <li>非対応です。</li>
+          </ul>
+
+          <h3>バージョンごとの違いまとめ</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>OSバージョン</th>
+                  <th>単体での初期セットアップ（ペアリング作成）</th>
+                  <th>ペアリング済みの状態での署名・導入</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>iOS / iPadOS 27.0+</td>
+                  <td>可能（完全PC不要）</td>
+                  <td>可能</td>
+                </tr>
+                <tr>
+                  <td>iOS / iPadOS 17.4 〜 26.x</td>
+                  <td>不可（別途ペアリングファイルの作成が必要）</td>
+                  <td>可能</td>
+                </tr>
+                <tr>
+                  <td>iOS / iPadOS 17.3 以前</td>
+                  <td>非対応</td>
+                  <td>非対応</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="install">
+          <h2>4. 導入方法</h2>
+          <p>
+            配布経路や証明書方式は時期・環境によって変わるため、一次情報（GitHub
+            / 公式サイト）の案内もあわせて確認してください。
+          </p>
+
+          <h3>Step 1：公式サイトからインストール</h3>
+          <ol>
+            <li>
+              <a
+                href="https://sideinstaller.net/"
+                target="_blank"
+                rel="noopener"
+                >sideinstaller.net</a
+              >
+              にアクセスします。
+            </li>
+            <li>
+              画面内の<strong>青い「install」ボタン</strong>をタップします。
+            </li>
+          </ol>
+
+          <h3>Step 2：必要なアプリを用意する（Requirements）</h3>
+          <p>App Store から以下のアプリを導入します。</p>
+          <div class="req-links">
+            <a
+              class="store-btn"
+              href="https://apps.apple.com/app/wireguard/id1441195209"
+              target="_blank"
+              rel="noopener"
+              >App Store: WireGuard →</a
+            >
+            <a
+              class="store-btn"
+              href="https://apps.apple.com/app/a-shell-mini/id1543537943"
+              target="_blank"
+              rel="noopener"
+              >App Store: a-Shell mini →</a
+            >
+          </div>
+          <div class="note">
+            <strong>補足：</strong>
+            <code>a-Shell mini</code> で不具合が出る場合は
+            <code>a-Shell</code> も検討してください。<code>LocalDevVPN</code> は
+            App Store から削除されていますが、すでにインストール済みの場合は
+            WireGuard の代わりとして使える案内があります。
+          </div>
+
+          <h3>Step 3：Loopback をオンにする</h3>
+          <ol>
+            <li><code>Loopback.conf</code> をダウンロードします。</li>
+            <li>
+              <strong>WireGuard</strong> を開き、画面右上の <code>+</code> →
+              <strong>「ファイルまたはアーカイブから作成」</strong>
+              をタップします。
+            </li>
+            <li>
+              <strong>「ダウンロード」</strong> から
+              <code>Loopback.conf</code> を選択します。
+            </li>
+            <li>
+              VPNの構成追加の許可を求められるので<strong>許可</strong>し、<strong
+                >Loopback のトグルをオン</strong
+              >にします。
+            </li>
+          </ol>
+
+          <h3>Step 4：a-Shell mini でコマンドを実行する</h3>
+          <ol>
+            <li>
+              Loopback が有効になっている状態で
+              <strong>a-Shell mini</strong> を開きます。
+            </li>
+            <li>以下のコマンドを貼り付けて実行します。</li>
+          </ol>
+          <pre><code id="siboot-cmd">curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh</code></pre>
+          <button class="copy-btn" type="button" onclick="copyCmd()">
+            コマンドをコピー
+          </button>
+
+          <h3>Step 5：SideInstaller のインストールと起動</h3>
+          <ol>
+            <li>
+              画面が変わったら<strong>「SideInstallerをインストール」</strong>を押します。
+            </li>
+            <li><strong>Apple Account</strong> のログインを済ませます。</li>
+            <li>
+              ホーム画面に追加されたら開きます（ここからは好きなアプリを入れられます）。
+            </li>
+          </ol>
+        </section>
+
+        <section id="usage">
+          <h2>5. 基本的な使い方</h2>
+          <ol>
+            <li>
+              ホーム画面から SideInstaller を起動し、Apple Account
+              のログイン状態を確認します。
+            </li>
+            <li>
+              入れたい対象（例: SideStore、LiveContainer +
+              SideStore、または手持ちの <code>.ipa</code>）を選びます。
+            </li>
+            <li>
+              署名・インストール完了後、導入したアプリ側で初期設定やリフレッシュ（有効期限の更新）を行います。
+            </li>
+          </ol>
+        </section>
+
+        <section id="risks">
+          <h2>6. 注意点・リスク</h2>
+          <div class="warn">
+            <ul>
+              <li>
+                <strong>Apple ID の扱い：</strong>
+                署名処理に Apple Account
+                を使う仕組み上、メインアカウントを使うかサブ（捨て）アカウントを使うかは自己判断になります。
+              </li>
+              <li>
+                <strong>証明書の失効・ブロック：</strong>
+                導入経路に外部の証明書や DNS プロファイルを使う場合、Apple
+                側の失効（Revoke）で突然開けなくなることがあります。
+              </li>
+              <li>
+                <strong>規約・セキュリティ：</strong>
+                サイドロードや非公式配布の
+                <code>.ipa</code>
+                はマルウェア混入やアカウント制限・サポート対象外のリスクを伴います。出所不明の
+                <code>.ipa</code> は避け、GitHub
+                のリリースやコード監査状況を確認するのが無難です。
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          このサイトのデザイン・構成・コードは Gemini
+          と一緒に作成しています（内容は随時更新・確認中）。
+        </p>
+        <p><a href="../index.html">RightBerry トップへ戻る</a></p>
+      </footer>
+    </div>
+
+    <script>
+      function copyCmd() {
+        const text = document.getElementById("siboot-cmd").innerText;
+        navigator.clipboard?.writeText(text);
+      }
+    </script>
+  </body>
+</html>
