@@ -1,11 +1,289 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <title>ページタイトル</title>
-</head>
-<body>
-  <h1>こんにちは！</h1>
-  <p>これは簡単なHTMLのサンプルです</p>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RightBerry - アプリ紹介・導入ガイド</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #111827;
+        --panel-hover: #1e293b;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.12);
+        --border: #1f2937;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Noto Sans JP",
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 28px 20px 64px;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 20px;
+        margin-bottom: 24px;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 1.9rem;
+        letter-spacing: 0.02em;
+      }
+      .lead {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .credit-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 12px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+      }
+
+      /* 検索・絞り込みエリア */
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 22px;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tab-btn {
+        background: var(--panel);
+        color: var(--muted);
+        border: 1px solid var(--border);
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 0.88rem;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      .tab-btn:hover {
+        color: var(--text);
+        border-color: #334155;
+      }
+      .tab-btn.active {
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-color: var(--accent);
+        font-weight: 600;
+      }
+      .search-input {
+        background: var(--panel);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 12px;
+        min-width: 240px;
+        font-size: 0.9rem;
+      }
+      .search-input:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+
+      /* アプリ一覧グリッド */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        text-decoration: none;
+        color: inherit;
+        transition:
+          transform 0.15s,
+          border-color 0.15s,
+          background 0.15s;
+      }
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: var(--accent);
+        background: var(--panel-hover);
+      }
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .badge {
+        font-size: 0.75rem;
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .os {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+      .card h2 {
+        margin: 0;
+        font-size: 1.15rem;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+        flex-grow: 1;
+      }
+      .card-link {
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .empty {
+        display: none;
+        color: var(--muted);
+        text-align: center;
+        padding: 40px 0;
+      }
+      footer {
+        color: var(--muted);
+        font-size: 0.82rem;
+        text-align: center;
+        margin-top: 48px;
+        border-top: 1px solid var(--border);
+        padding-top: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      footer a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      footer a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>RightBerry</h1>
+        <p class="lead">
+          便利なアプリの紹介と、導入・初期設定の手順を分かりやすくまとめています。
+        </p>
+        <div class="credit-pill">Geminiと一緒に制作・構成中</div>
+      </header>
+
+      <div class="controls">
+        <div class="tabs" id="tabs">
+          <button class="tab-btn active" data-cat="all">すべて</button>
+          <button class="tab-btn" data-cat="便利ツール">便利ツール</button>
+        </div>
+        <input
+          type="search"
+          id="search"
+          class="search-input"
+          placeholder="アプリ名や用途で検索..."
+        />
+      </div>
+
+      <a class="card" href="./apps/sideinstaller.html" data-cat="便利ツール">
+  <div class="card-top">
+    <span class="badge">便利ツール</span>
+    <span class="os">iOS / iPadOS</span>
+  </div>
+  <h2>SideInstaller</h2>
+  <p>PC/Mac不要で端末単体からサイドロード基盤や .ipa の署名・導入を行えるオープンソースツール。</p>
+  <span class="card-link">導入手順を見る →</span>
+</a>
+
+      </main>
+
+      <p class="empty" id="empty-msg">該当するアプリが見つかりませんでした。</p>
+
+      <footer>
+        <p>
+          このサイトのデザイン・構成・コードは Gemini
+          と一緒に作成しています（内容は随時更新・確認中）。
+        </p>
+        <p>
+          最終更新: 2026-12-28 ・
+          <a
+            href="https://github.com/electronic345456/rightberry"
+            target="_blank"
+            rel="noopener"
+            >GitHub</a
+          >
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      const tabs = document.querySelectorAll(".tab-btn");
+      const searchInput = document.getElementById("search");
+      const cards = document.querySelectorAll(".card");
+      const emptyMsg = document.getElementById("empty-msg");
+      let currentCat = "all";
+
+      function filterCards() {
+        const q = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const matchCat =
+            currentCat === "all" || card.dataset.cat === currentCat;
+          const matchText = card.innerText.toLowerCase().includes(q);
+          const show = matchCat && matchText;
+          card.style.display = show ? "flex" : "none";
+          if (show) visibleCount++;
+        });
+
+        emptyMsg.style.display = visibleCount === 0 ? "block" : "none";
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabs.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentCat = btn.dataset.cat;
+          filterCards();
+        });
+      });
+
+      searchInput.addEventListener("input", filterCards);
+    </script>
+  </body>
 </html>
