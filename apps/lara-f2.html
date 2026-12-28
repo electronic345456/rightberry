@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lara-F2 の紹介と導入方法 | RightBerry</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #111827;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.12);
+        --border: #1f2937;
+        --code-bg: #020617;
+        --warn-bg: rgba(245, 158, 11, 0.12);
+        --warn-border: #f59e0b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Noto Sans JP",
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.78;
+      }
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 24px 20px 64px;
+      }
+      .back {
+        display: inline-block;
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.9rem;
+        margin-bottom: 14px;
+      }
+      .back:hover {
+        text-decoration: underline;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 18px;
+        margin-bottom: 22px;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .badge {
+        font-size: 0.78rem;
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 600;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.9rem;
+      }
+      .lead {
+        margin: 0;
+        color: var(--muted);
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .links a {
+        color: var(--accent);
+        text-decoration: none;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 0.88rem;
+      }
+      .links a:hover {
+        border-color: var(--accent);
+      }
+      nav.toc {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 22px;
+      }
+      nav.toc strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.9rem;
+      }
+      nav.toc a {
+        display: inline-block;
+        margin-right: 14px;
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      nav.toc a:hover {
+        text-decoration: underline;
+      }
+      section {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 18px;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 1.32rem;
+      }
+      h3 {
+        margin: 18px 0 8px;
+        font-size: 1.06rem;
+      }
+      ul,
+      ol {
+        padding-left: 22px;
+        margin: 8px 0;
+      }
+      li {
+        margin-bottom: 8px;
+      }
+      a {
+        color: var(--accent);
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        background: rgba(148, 163, 184, 0.14);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.88em;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin-top: 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 520px;
+        font-size: 0.92rem;
+      }
+      th,
+      td {
+        border: 1px solid var(--border);
+        padding: 10px 12px;
+        text-align: left;
+      }
+      th {
+        background: rgba(56, 189, 248, 0.08);
+        color: var(--text);
+        font-weight: 600;
+      }
+      .note {
+        border-left: 4px solid var(--accent);
+        background: var(--accent-soft);
+        padding: 12px 14px;
+        border-radius: 6px;
+        margin: 14px 0;
+        font-size: 0.93rem;
+      }
+      .warn {
+        border-left: 4px solid var(--warn-border);
+        background: var(--warn-bg);
+        padding: 12px 14px;
+        border-radius: 6px;
+        margin: 14px 0;
+        font-size: 0.93rem;
+      }
+      footer {
+        color: var(--muted);
+        font-size: 0.82rem;
+        text-align: center;
+        margin-top: 40px;
+        border-top: 1px solid var(--border);
+        padding-top: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <a class="back" href="../index.html">← ホームに戻る</a>
+
+      <header>
+        <div class="meta">
+          <span class="badge">iOS / iPadOS</span>
+          <span class="badge">Alpha / Beta</span>
+          <span class="badge">更新日: 2026-12-28</span>
+        </div>
+        <h1>Lara-F2</h1>
+        <p class="lead">
+          iOS 17〜26.0.1向けのカスタマイズツールボックス「Lara」を、iOS
+          27.0〜27.2.1のカーネルR/Wエクスプロイト「Terminus」（ANEカーネル脆弱性）に移植したフォーク版です。
+        </p>
+        <div class="links">
+          <a
+            href="https://github.com/Ping-2o/lara-f2"
+            target="_blank"
+            rel="noopener"
+            >GitHub (Ping-2o/lara-f2) →</a
+          >
+          <a
+            href="https://github.com/Ping-2o/lara-f2/releases"
+            target="_blank"
+            rel="noopener"
+            >Releases ページ →</a
+          >
+        </div>
+      </header>
+
+      <nav class="toc">
+        <strong>目次</strong>
+        <a href="#overview">1. 何ができるか</a>
+        <a href="#env">2. 対応環境</a>
+        <a href="#install">3. 導入方法と基本的な使い方</a>
+        <a href="#features">4. 主な機能一覧</a>
+        <a href="#risks">5. 注意点・リスク</a>
+      </nav>
+
+      <main>
+        <section id="overview">
+          <h2>1. 何ができるか（主な特徴）</h2>
+          <p>
+            脱獄（フルジェイルブレイク）なしでもシステム領域に手を加えられるのが特徴で、特に無料Apple
+            IDの「3アプリ制限」を回避するツールとして急速に注目を集めています。
+          </p>
+          <ul>
+            <li>
+              <strong>3アプリ制限の回避（3 App Limit Bypass）：</strong>
+              無料のApple
+              Accountでサイドロードする場合、通常は同時に3つまでしかアプリを入れられませんが、<code
+                >installd</code
+              >
+              などの制限挙動を書き換えることで、LiveContainerのような仮想化コンテナを使わずに直接4つ以上のアプリをサイドロード・維持できるようになります。
+            </li>
+            <li>
+              <strong>iOSのシステムカスタマイズ（Tweaks）：</strong>
+              もともとの「Lara」が持つカスタマイズ機能を引き継いでおり、脱獄不要でUIの調整やシステム周りの設定変更（Tweak適用）が行えます。
+            </li>
+          </ul>
+        </section>
+
+        <section id="env">
+          <h2>2. 対応環境</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ツール名</th>
+                  <th>対応OSバージョン</th>
+                  <th>利用するエクスプロイト</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Lara-F2（フォーク版）</strong></td>
+                  <td>iOS 27.0 〜 27.2.1</td>
+                  <td>Terminus (ANE Kernel R/W)</td>
+                </tr>
+                <tr>
+                  <td><strong>Lara（オリジナル版）</strong></td>
+                  <td>iOS 17 〜 26.0.1</td>
+                  <td>従来の各ビルド向け手法</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note">
+            <strong>補足：</strong>
+            お使いのデバイスやビルド番号によって、プロファイル対応状況が異なります。
+          </div>
+        </section>
+
+        <section id="install">
+          <h2>3. 導入方法と基本的な使い方</h2>
+          <ol>
+            <li>
+              <strong>IPAファイルの入手：</strong>
+              GitHubの公式リポジトリ（<a
+                href="https://github.com/Ping-2o/lara-f2/releases"
+                target="_blank"
+                rel="noopener"
+                >Ping-2o/lara-f2 の Releases ページ</a
+              >）から、最新の <code>lara-f2.ipa</code> をダウンロードします。
+            </li>
+            <li>
+              <strong>サイドロード：</strong>
+              <a href="./sidestore-livecontainer.html">SideStore</a>（または
+              <a href="./sideinstaller.html">SideInstaller</a> / AltStore
+              など）を使って、<code>lara-f2.ipa</code> を iPhone / iPad
+              にインストールします。
+            </li>
+            <li>
+              <strong>3アプリ制限回避の適用：</strong>
+              Lara-F2を起動し、アプリ内の
+              <strong>Tweaks ＞ Apps ＞ 3 App</strong>（3 App
+              Limit関連の項目）からパッチを適用します。
+            </li>
+          </ol>
+        </section>
+
+        <section id="features">
+          <h2>4. 主な機能一覧</h2>
+
+          <h3>外観・UIのカスタマイズ</h3>
+          <ul>
+            <li>
+              <strong>Passcode Themes（パスコードテーマ）：</strong>
+              ロック画面のパスコード入力ボタンの見た目を変更。<code
+                >.passthm</code
+              >
+              や
+              <code>.zip</code>
+              形式のテーマファイルのインポートや、ギャラリー／リポジトリからの適用が可能。
+            </li>
+            <li>
+              <strong>Font Overwrite（フォント変更）：</strong>
+              システム全体で使われるフォントを別のフォントファイルで上書き変更。
+            </li>
+            <li>
+              <strong>Card Overwrite（カード画像の上書き）：</strong> Apple
+              Walletなどに登録されているカードの見た目（スキン）を上書き。
+            </li>
+            <li>
+              <strong>SystemColor Patcher（システムカラー変更）：</strong>
+              iOSのUIアクセントカラーやシステムカラーをパッチで変更。
+            </li>
+            <li>
+              <strong>Show Hidden Icons（非表示アイコンの表示）：</strong>
+              通常はホーム画面に隠されているシステム系アプリのアイコンなどを表示。
+            </li>
+          </ul>
+          <div class="note">
+            <strong>※補足：</strong>
+            <code>DarkBoard</code>
+            という項目も存在しますが、README上では実験的かつ「Broken /
+            disabled（非動作・無効化）」と明記されています。
+          </div>
+
+          <h3>システム挙動・機能フラグの変更</h3>
+          <ul>
+            <li>
+              <strong>MobileGestalt エディタ：</strong>
+              デバイスの機能フラグを管理している
+              <code>MobileGestalt</code>
+              を編集。他機種の機能を有効化したり、ハードウェア・地域依存の制限を変更したりする用途で使用。
+            </li>
+            <li>
+              <strong
+                >System / Animation / Camera Tweaks &amp; Flag Flipper：</strong
+              >
+              リリースノート（v1.0系）では、システム全般の微調整、アニメーション速度・挙動の変更、カメラ周りの調整、隠しフラグを切り替える
+              <code>Flag Flipper</code> なども組み込まれています。
+            </li>
+            <li>
+              <strong>OTA Updates / Screen Time 関連：</strong>
+              OSの自動アップデート（OTA）の制御や、スクリーンタイム関連の設定・管理にアクセスする機能。
+            </li>
+          </ul>
+
+          <h3>アプリ・サイドロード・開発者向け機能</h3>
+          <ul>
+            <li>
+              <strong>3 App Bypass（3アプリ制限の回避）：</strong> 無料Apple
+              IDでアクティブに保持できる「3アプリ上限」をローカル側で回避。<br />
+              <em>注意点：</em> Appleサーバー側の制限（7日間で10 App
+              IDまで／7日ごとのリフレッシュ）は残ります。また、新しい
+              <code>.ipa</code> をサイドロードするたびに再適用が必要です。
+            </li>
+            <li>
+              <strong>Unblacklist（ブラックリスト解除）：</strong>
+              証明書やエンタイトルメント周りなどでブロック／ブラックリスト入りしたアプリの制限を解除するためのツール。
+            </li>
+            <li>
+              <strong>App Decrypt（アプリの復号）：</strong>
+              インストール済みアプリのバイナリを復号（Decrypt）。
+            </li>
+            <li>
+              <strong>JIT Enabler（JIT有効化）：</strong>
+              エミュレータや高度な処理を行うアプリ向けに、JIT（Just-In-Timeコンパイル）を有効化する補助機能。
+            </li>
+          </ul>
+
+          <h3>ファイル操作・メンテナンス系</h3>
+          <ul>
+            <li>
+              <strong>Custom Overwrite（カスタム上書き）：</strong>
+              任意のシステムファイルやリソースを、ユーザー側で用意したファイルで上書き（VFS
+              overwrite等を利用）。
+            </li>
+            <li>
+              <strong>VarClean（不要ファイルのクリーンアップ）：</strong>
+              過去の脱獄ツールやカスタマイズツールなどが残した不要な残骸ファイル（<code
+                >/var</code
+              >
+              内など）を掃除。
+            </li>
+            <li>
+              <strong>Extra Tools：</strong>
+              その他、リサーチ・システム操作用の補助ツール群。
+            </li>
+          </ul>
+        </section>
+
+        <section id="risks">
+          <h2>5. 注意点・リスク</h2>
+          <div class="warn">
+            <ul>
+              <li>
+                <strong>アルファ／ベータ段階のツール：</strong>
+                2026年12月末に公開されたばかりの非常に新しい移植版（Alpha/Beta）であり、頻繁にアップデートが行われています（記事・Reddit等でも
+                <code>v1.0.1</code> から
+                <code>v1.0.29</code> へ短期間で更新されています）。
+              </li>
+              <li>
+                <strong>カーネルパニックや不具合のリスク：</strong>
+                カーネルの読み書き（Kernel
+                R/W）を直接利用する仕組み上、失敗すると端末が再起動（カーネルパニック）したり、不安定になったりする可能性があります。導入前に必ずデータのバックアップを取り、最新のReleaseノートで自分の機種・iOSビルドが対応しているか確認してください。
+              </li>
+              <li>
+                <strong>今後のiOSアップデートで塞がれる可能性：</strong>
+                脆弱性（Terminus）に依存しているため、今後のiOSアップデートを適用すると動かなくなります。
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          このサイトのデザイン・構成・コードは Gemini
+          と一緒に作成しています（内容は随時更新・確認中）。
+        </p>
+        <p><a href="../index.html">RightBerry トップへ戻る</a></p>
+      </footer>
+    </div>
+  </body>
+</html>
