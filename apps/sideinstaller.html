@@ -2,7 +2,7 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>SideInstaller の紹介と導入方法 | RightBerry</title>
     <style>
       :root {
@@ -229,6 +229,7 @@
         padding-top: 18px;
       }
     </style>
+    <link rel="stylesheet" href="../assets/ui.css" />
   </head>
   <body>
     <div class="wrap">
@@ -462,7 +463,7 @@
             <li>以下のコマンドを貼り付けて実行します。</li>
           </ol>
           <pre><code id="siboot-cmd">curl -fsSL https://raw.githubusercontent.com/FrizzleM/siboot/main/ashell/install.sh | sh</code></pre>
-          <button class="copy-btn" type="button" onclick="copyCmd()">
+          <button class="copy-btn" type="button">
             コマンドをコピー
           </button>
 
@@ -531,11 +532,6 @@
       </footer>
     </div>
 
-    <script>
-      function copyCmd() {
-        const text = document.getElementById("siboot-cmd").innerText;
-        navigator.clipboard?.writeText(text);
-      }
-    </script>
+    <script src="../assets/ui.js"></script>
   </body>
 </html>
