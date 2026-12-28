@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Samae の紹介と導入方法 | RightBerry</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #111827;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.12);
+        --border: #1f2937;
+        --code-bg: #020617;
+        --warn-bg: rgba(245, 158, 11, 0.12);
+        --warn-border: #f59e0b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Noto Sans JP",
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.78;
+      }
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 24px 20px 64px;
+      }
+      .back {
+        display: inline-block;
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.9rem;
+        margin-bottom: 14px;
+      }
+      .back:hover {
+        text-decoration: underline;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 18px;
+        margin-bottom: 22px;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .badge {
+        font-size: 0.78rem;
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 600;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.9rem;
+      }
+      .lead {
+        margin: 0;
+        color: var(--muted);
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .links a {
+        color: var(--accent);
+        text-decoration: none;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 0.88rem;
+      }
+      .links a:hover {
+        border-color: var(--accent);
+      }
+      nav.toc {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 22px;
+      }
+      nav.toc strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.9rem;
+      }
+      nav.toc a {
+        display: inline-block;
+        margin-right: 14px;
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      nav.toc a:hover {
+        text-decoration: underline;
+      }
+      section {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 18px;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 1.32rem;
+      }
+      h3 {
+        margin: 18px 0 8px;
+        font-size: 1.06rem;
+      }
+      h4 {
+        margin: 14px 0 6px;
+        font-size: 0.98rem;
+      }
+      ul,
+      ol {
+        padding-left: 22px;
+        margin: 8px 0;
+      }
+      li {
+        margin-bottom: 8px;
+      }
+      a {
+        color: var(--accent);
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        background: rgba(148, 163, 184, 0.14);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.88em;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin-top: 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 540px;
+        font-size: 0.92rem;
+      }
+      th,
+      td {
+        border: 1px solid var(--border);
+        padding: 10px 12px;
+        text-align: left;
+      }
+      th {
+        background: rgba(56, 189, 248, 0.08);
+        color: var(--text);
+        font-weight: 600;
+      }
+      .note {
+        border-left: 4px solid var(--accent);
+        background: var(--accent-soft);
+        padding: 12px 14px;
+        border-radius: 6px;
+        margin: 14px 0;
+        font-size: 0.93rem;
+      }
+      .warn {
+        border-left: 4px solid var(--warn-border);
+        background: var(--warn-bg);
+        padding: 12px 14px;
+        border-radius: 6px;
+        margin: 14px 0;
+        font-size: 0.93rem;
+      }
+      footer {
+        color: var(--muted);
+        font-size: 0.82rem;
+        text-align: center;
+        margin-top: 40px;
+        border-top: 1px solid var(--border);
+        padding-top: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <a class="back" href="../index.html">← ホームに戻る</a>
+
+      <header>
+        <div class="meta">
+          <span class="badge">iOS / iPadOS</span>
+          <span class="badge">オープンソース</span>
+          <span class="badge">v3.0.2 目安</span>
+          <span class="badge">更新日: 2026-12-28</span>
+        </div>
+        <h1>Samae</h1>
+        <p class="lead">
+          脱獄（ジェイルブレイク）なしで iPhone / iPad
+          の見た目やシステム設定を幅広く調整できる、SwiftUI製のオールインワン・カスタマイズツールボックスです。
+        </p>
+        <div class="links">
+          <a
+            href="https://github.com/Mikasa-san/Samae"
+            target="_blank"
+            rel="noopener"
+            >GitHub (Mikasa-san/Samae) →</a
+          >
+          <a
+            href="https://github.com/Mikasa-san/Samae/releases"
+            target="_blank"
+            rel="noopener"
+            >Releases ページ →</a
+          >
+        </div>
+      </header>
+
+      <nav class="toc">
+        <strong>目次</strong>
+        <a href="#overview">1. 概要</a>
+        <a href="#versions">2. 対応OSとアクセス方式</a>
+        <a href="#features">3. 何ができるか（主な機能）</a>
+        <a href="#install">4. 導入方法と注意点</a>
+      </nav>
+
+      <main>
+        <section id="overview">
+          <h2>1. 概要</h2>
+          <p>
+            もともと「Facet」というプロジェクトのフォークから始まり、SwiftUIで構築されたアプリとして活発に更新されています（2026年12月末時点で
+            <code>v3.0.2</code>）。
+          </p>
+          <p>
+            日本語を含む13言語に対応しており、設定変更前には元ファイルの自動バックアップを作成する仕組みになっています。
+          </p>
+        </section>
+
+        <section id="versions">
+          <h2>2. 対応OSとアクセス方式</h2>
+          <p>
+            iOS 26.0 〜 iOS 27.4 beta 1
+            に対応しており、起動時にOSバージョンに応じて適切なアクセスルートを自動で選択します。
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>iOSバージョン</th>
+                  <th>使用されるアクセスルート</th>
+                  <th>フォルダ選択の要否</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>iOS 27.0 〜 27.2.1</td>
+                  <td>
+                    Terminus（失敗時は自動で hotd0g/Splork にフォールバック）
+                  </td>
+                  <td>原則不要（フォールバックで必要な場合のみ選択）</td>
+                </tr>
+                <tr>
+                  <td>iOS 27.3 〜 27.4 beta 1</td>
+                  <td>hotd0g（キャリア自動作成）＋ MobileGestalt用に Splork</td>
+                  <td>不要</td>
+                </tr>
+                <tr>
+                  <td>iOS 26.0 〜 26.x</td>
+                  <td>hotd0g/blobswap ＋ Splork</td>
+                  <td>
+                    自動セットアップ失敗時のみ「このiPhone内」のフォルダを選択
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="features">
+          <h2>3. 何ができるか（主な機能）</h2>
+
+          <h3>実際に使って便利だった機能（おすすめ）</h3>
+          <div class="note">
+            実際に触ってみて、特に実用性が高かったり面白かったりした機能をピックアップしています。あわせて細かい仕様・補足もまとめています。
+          </div>
+
+          <h4>解像度の変更</h4>
+          <ul>
+            <li>ピクセル単位で画面解像度を変更可能。</li>
+            <li>
+              <em>補足：</em>
+              外部ディスプレイのリフレッシュレート / VRR
+              や画面解像度プリセットの調整にも対応しています。
+            </li>
+          </ul>
+
+          <h4>ステータスバーの変更</h4>
+          <ul>
+            <li>
+              <strong>通信事業者・ネットワーク：</strong>
+              通信事業者名（docomoなどの部分）、2枚目のSIMの名前（デュアルSIM対応）、ネットワークの種類（5G
+              / 4G など）の変更
+            </li>
+            <li>
+              <strong>時計・バッテリー：</strong>
+              時計の部分に好きなテキストを表示、バッテリー残量の変更（表示のみ）
+            </li>
+            <li>
+              <strong>アンテナバー：</strong>
+              セルラーのバー（1〜4本）、2枚目のバー（セルラーと同様）、Wi-Fiのバー（1〜3本）の変更
+            </li>
+            <li>
+              <strong>アイコンの非表示：</strong> VPN / 位置情報 / 回転ロック /
+              アラーム / 消音ベル / 集中モード / Bluetooth
+            </li>
+            <li>
+              <em>補足：</em>
+              アプリアイコンのバッジ編集・一括消去にも対応しています。
+            </li>
+          </ul>
+
+          <h4>MobileGestalt</h4>
+          <ul>
+            <li>常時表示ディスプレイの有効化など。</li>
+            <li>
+              <em>補足：</em> 35種類以上の機能フラグ（Dynamic
+              Island、充電上限、起動音、衝突事故検出、カメラコントロールなど）を切り替えられます。
+            </li>
+          </ul>
+
+          <h4>壁紙（Samae Studio）</h4>
+          <ul>
+            <li>動く壁紙をサポートしており、短い動画なども壁紙に設定可能。</li>
+            <li>
+              <em>補足：</em> 2枚の写真から「Morph &amp;
+              Depth」効果を作る機能や、クラウドギャラリー（Camlo Official /
+              CAPlayground / Nugget など）から
+              <code>.tendies</code>
+              やZIP形式の壁紙パックをダウンロードする機能、現在の壁紙のオリジナルHEIC画像をプレビュー・保存する機能もあります。
+            </li>
+          </ul>
+
+          <h4>テーマ</h4>
+          <ul>
+            <li>
+              <strong>パスコード画面・電話のダイヤル画面のテーマ変更：</strong>
+              <code>.passthm</code>
+              やZIP、オンラインテーマからキーの見た目を変更可能。
+            </li>
+            <li>
+              <strong>ウォレットのカードの外観変更：</strong>
+              対応するカードの券面画像をトリミング・テキスト追加して差し替え可能。
+            </li>
+          </ul>
+
+          <hr
+            style="
+              border: 0;
+              border-top: 1px solid var(--border);
+              margin: 22px 0;
+            "
+          />
+
+          <h3>その他の機能</h3>
+          <ul>
+            <li>
+              <strong>アイコンテーマ：</strong>
+              オンラインリポジトリやローカルフォルダから一括適用でき、時計・カレンダーのライブアイコンを除外したり、ホーム画面のレイアウトごとプリセット保存・復元したりできます。
+            </li>
+            <li>
+              <strong>Liquid Glass：</strong>
+              ドックやボタン、ロック画面などのガラス調エフェクトの切り替え（iOS
+              27系でロック画面のLiquid Glassを無効化する用途でも好評です）。
+            </li>
+            <li>
+              <strong>System Tweaks / UIKit：</strong>
+              アニメーション、Safari、AirDrop、非公開UIKitキーなどをネイティブ検索から調整できます。
+            </li>
+            <li>
+              <strong>その他：</strong>
+              カメラ隠し機能（ヒストグラム、デュアルビデオ等）、通話録音トーンの消音、構成プロファイルの制限スイッチ編集など。
+            </li>
+            <li>
+              <strong>App Caches：</strong>
+              LaunchServicesから実際のアプリ名・アイコンを取得し、アプリデータやApp
+              Groupごとにキャッシュをスキャン・削除できます。
+            </li>
+          </ul>
+        </section>
+
+        <section id="install">
+          <h2>4. 導入方法と注意点</h2>
+
+          <h3>IPAの入手とサイドロード</h3>
+          <p>
+            GitHubの
+            <a
+              href="https://github.com/Mikasa-san/Samae/releases"
+              target="_blank"
+              rel="noopener"
+              >Releases ページ</a
+            >
+            から最新の
+            <code>Samae_&lt;version&gt;.ipa</code> をダウンロードし、<a
+              href="./sidestore-livecontainer.html"
+              >SideStore</a
+            >・AltStore・<a href="./sidestore-livecontainer.html"
+              >LiveContainer</a
+            >
+            などのツールでサイドロードします。ペアリングファイルは不要です。
+          </p>
+
+          <h3>初回起動と動作確認</h3>
+          <p>
+            起動するとOSに合わせたアクセス処理が自動で走ります。完了したらアプリ内の
+            <strong>Settings → Access → Test Access</strong>
+            を開き、どのルートが有効で、どのシステム領域にアクセスできているか確認します。
+          </p>
+
+          <h3>LiveContainerや自己署名で使う場合の注意</h3>
+          <div class="warn">
+            <ul>
+              <li>
+                <strong>Bundle ID / 署名不整合：</strong>
+                自分で署名する場合、アプリの Bundle ID
+                がプロビジョニングプロファイルの App
+                ID（またはワイルドカード）と一致していないと、エラー
+                <code>4097</code> などでヘルパー接続が拒否されます。
+              </li>
+              <li>
+                <strong>iOS 27.3以降での LiveContainer 運用：</strong>
+                iOS 27.3以降で LiveContainer 内に Samae
+                を入れている場合、MobileGestalt機能を使うには追加の空の App
+                Group を割り当てるか、Samae
+                を単体インストールする必要があります。
+              </li>
+            </ul>
+          </div>
+          <div class="note">
+            <strong>補足：</strong>
+            設定変更前に元ファイルの自動バックアップが作成されますが、システム挙動に関わる項目は端末状態やOSビルドで挙動が変わるため、必要に応じて事前バックアップを取っておくと安心です。
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          このサイトのデザイン・構成・コードは Gemini
+          と一緒に作成しています（内容は随時更新・確認中）。
+        </p>
+        <p><a href="../index.html">RightBerry トップへ戻る</a></p>
+      </footer>
+    </div>
+  </body>
+</html>
