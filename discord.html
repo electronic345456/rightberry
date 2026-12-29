@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Discordサーバーができました | RightBerry</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #111827;
+        --panel-hover: #1e293b;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.12);
+        --border: #1f2937;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Noto Sans JP",
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 28px 20px 64px;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 20px;
+        margin-bottom: 24px;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 1.9rem;
+        letter-spacing: 0.02em;
+      }
+      .lead {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .credit-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 12px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+      }
+
+      /* 検索・絞り込みエリア */
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 22px;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tab-btn {
+        background: var(--panel);
+        color: var(--muted);
+        border: 1px solid var(--border);
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 0.88rem;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      .tab-btn:hover {
+        color: var(--text);
+        border-color: #334155;
+      }
+      .tab-btn.active {
+        background: var(--accent-soft);
+        color: var(--accent);
+        border-color: var(--accent);
+        font-weight: 600;
+      }
+      .search-input {
+        background: var(--panel);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 12px;
+        min-width: 240px;
+        font-size: 0.9rem;
+      }
+      .search-input:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+
+      /* アプリ一覧グリッド */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        text-decoration: none;
+        color: inherit;
+        transition:
+          transform 0.15s,
+          border-color 0.15s,
+          background 0.15s;
+      }
+      .card:hover {
+        transform: translateY(-2px);
+        border-color: var(--accent);
+        background: var(--panel-hover);
+      }
+      .card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .badge {
+        font-size: 0.75rem;
+        padding: 2px 8px;
+        border-radius: 6px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .os {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+      .card h2 {
+        margin: 0;
+        font-size: 1.15rem;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+        flex-grow: 1;
+      }
+      .card-link {
+        font-size: 0.85rem;
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .empty {
+        display: none;
+        color: var(--muted);
+        text-align: center;
+        padding: 40px 0;
+      }
+      footer {
+        color: var(--muted);
+        font-size: 0.82rem;
+        text-align: center;
+        margin-top: 48px;
+        border-top: 1px solid var(--border);
+        padding-top: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      footer a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      footer a:hover {
+        text-decoration: underline;
+      }
+    </style>
+    <link rel="stylesheet" href="assets/ui.css" />
+    <style>
+      .wrap { max-width: 880px; }
+      h1 { word-break: auto-phrase; text-wrap: balance; }
+      .back, main a { color: var(--accent); }
+      .back { display: inline-block; text-decoration: none; margin-bottom: 14px; }
+      section { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-bottom: 18px; }
+      h2 { margin: 0 0 12px; font-size: 1.3rem; }
+      .center { text-align: center; }
+      .join { display: inline-block; background: #5865f2; color: #fff !important; text-decoration: none; font-weight: 700; padding: 12px 28px; border-radius: 10px; margin-bottom: 18px; }
+      .widget { display: block; width: 100%; max-width: 350px; height: 500px; margin: 0 auto; border: 0; border-radius: 8px; }
+      @media (max-width: 640px) { .join { display: block; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <a class="back" href="./">← ホームに戻る</a>
+
+      <header>
+        <h1><span style="display: inline-block">Discordサーバーが</span><span style="display: inline-block">できました</span></h1>
+        <p class="lead">iOSの改造を、もっと色んな人に楽しんでもらうための場所です。</p>
+      </header>
+
+      <main>
+        <section>
+          <h2>このサーバーについて</h2>
+          <p>
+            色んな人にiOSの改造を楽しんでほしいと思い、Discordサーバーを作りました。
+            みんなで活発なサーバーにしていけたらうれしいです。
+          </p>
+          <ul>
+            <li>導入方法でつまずいたときの質問</li>
+            <li>不具合の報告</li>
+            <li>おすすめの使い方やカスタマイズの共有</li>
+          </ul>
+          <p>初めての方も気軽に参加してください。</p>
+        </section>
+
+        <section class="center">
+          <h2>参加する</h2>
+          <a class="join" href="https://discord.gg/uh8eBaN5S8" target="_blank" rel="noopener">Discordに参加する</a>
+          <iframe class="widget" title="Discordサーバーのウィジェット"
+            src="https://discord.com/widget?id=1587104044302729351&amp;theme=dark"
+            allowtransparency="true"
+            sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+        </section>
+      </main>
+
+      <footer>
+        <p><a href="./">RightBerry トップへ戻る</a></p>
+      </footer>
+    </div>
+    <script src="assets/ui.js"></script>
+  </body>
+</html>
