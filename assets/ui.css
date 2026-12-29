@@ -96,3 +96,8 @@ nav.toc a.current { font-weight: 700; text-decoration: underline; text-underline
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; translate: none; }
 }
+
+/* フッターのリンク(Discordなど)を指で押しやすく */
+@media (max-width: 640px) {
+  footer a { display: inline-block; padding: 10px 4px; }
+}
