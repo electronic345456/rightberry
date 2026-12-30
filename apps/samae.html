@@ -3,6 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Samae（iOS 26.0〜27.4 beta 1対応）の壁紙・テーマ・MobileGestaltなどの機能と導入時の注意点のまとめ。" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://rightberry.github.io/rightberry/apps/samae.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RightBerry" />
+    <meta property="og:title" content="Samae の紹介と導入方法 | RightBerry" />
+    <meta property="og:description" content="Samae（iOS 26.0〜27.4 beta 1対応）の壁紙・テーマ・MobileGestaltなどの機能と導入時の注意点のまとめ。" />
+    <meta property="og:url" content="https://rightberry.github.io/rightberry/apps/samae.html" />
+    <meta property="og:image" content="https://rightberry.github.io/rightberry/assets/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>Samae の紹介と導入方法 | RightBerry</title>
     <style>
       :root {
@@ -201,46 +212,66 @@
     <link rel="stylesheet" href="../assets/ui.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main">本文へスキップ</a>
     <div class="wrap">
-      <a class="back" href="../">← ホームに戻る</a>
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a class="back" href="../">← ホーム</a>
+        <span aria-hidden="true">/</span>
+        <span>カスタマイズ</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Samae</span>
+      </nav>
 
       <header>
         <div class="meta">
+          <span class="badge badge-cat">カスタマイズ</span>
           <span class="badge">iOS / iPadOS</span>
           <span class="badge">オープンソース</span>
           <span class="badge">v3.0.2 目安</span>
-          <span class="badge">更新日: 2026-12-28</span>
+          <span class="badge">更新日: 2026-12-31</span>
         </div>
-        <h1>Samae</h1>
+        <div class="title-row"><span class="app-icon icon-samae" aria-hidden="true">Sa</span><h1>Samae</h1></div>
         <p class="lead">
           脱獄（ジェイルブレイク）なしで iPhone / iPad
           の見た目やシステム設定を幅広く調整できる、SwiftUI製のオールインワン・カスタマイズツールボックスです。
         </p>
+        <dl class="article-meta">
+          <div><dt>更新日</dt><dd><time datetime="2026-12-31">2026-12-31</time></dd></div>
+          <div><dt>カテゴリ</dt><dd>カスタマイズ</dd></div>
+          <div><dt>対応OS</dt><dd>iOS 26.0〜27.4 beta 1</dd></div>
+          <div><dt>難易度</dt><dd>中</dd></div>
+          <div><dt>リスク度</dt><dd>中〜高</dd></div>
+          <div><dt>所要時間目安</dt><dd>約10〜20分（サイドロード環境が用意できている場合）</dd></div>
+        </dl>
         <div class="links">
+          <span class="links-label">一次情報（公式リンク）：</span>
           <a
             href="https://github.com/Mikasa-san/Samae"
             target="_blank"
-            rel="noopener"
-            >GitHub (Mikasa-san/Samae) →</a
+            rel="noopener noreferrer"
+            >GitHubリポジトリ（Mikasa-san/Samae）<span aria-hidden="true"> ↗</span><span class="sr-only">（外部サイト）</span></a
           >
           <a
             href="https://github.com/Mikasa-san/Samae/releases"
             target="_blank"
-            rel="noopener"
-            >Releases ページ →</a
+            rel="noopener noreferrer"
+            >GitHub Releases（Samae）<span aria-hidden="true"> ↗</span><span class="sr-only">（外部サイト）</span></a
           >
         </div>
       </header>
 
-      <nav class="toc">
+      <div class="toc-wrap">
+      <nav class="toc" aria-label="目次">
         <strong>目次</strong>
         <a href="#overview">1. 概要</a>
         <a href="#versions">2. 対応OSとアクセス方式</a>
         <a href="#features">3. 何ができるか（主な機能）</a>
         <a href="#install">4. 導入方法と注意点</a>
       </nav>
+      <span class="toc-hint" aria-hidden="true">目次は横にスクロールできます →</span>
+      </div>
 
-      <main>
+      <main id="main" tabindex="-1">
         <section id="overview">
           <h2>1. 概要</h2>
           <p>
@@ -262,9 +293,9 @@
             <table>
               <thead>
                 <tr>
-                  <th>iOSバージョン</th>
-                  <th>使用されるアクセスルート</th>
-                  <th>フォルダ選択の要否</th>
+                  <th scope="col">iOSバージョン</th>
+                  <th scope="col">使用されるアクセスルート</th>
+                  <th scope="col">フォルダ選択の要否</th>
                 </tr>
               </thead>
               <tbody>
@@ -407,14 +438,24 @@
         <section id="install">
           <h2>4. 導入方法と注意点</h2>
 
-          <h3>IPAの入手とサイドロード</h3>
+          <div class="safety" role="note" aria-label="導入前の安全確認">
+            <h3>始める前に確認すること</h3>
+            <ul>
+              <li><strong>バックアップ：</strong>設定変更前には元ファイルの自動バックアップが作成されますが、システム挙動に関わる項目は端末状態やOSビルドで挙動が変わります。必要に応じて事前に端末のバックアップも取ってください。</li>
+              <li><strong>対応確認：</strong>自分のiOSバージョン（26.0〜27.4 beta 1）が対応範囲か、アクセス方式の表で確認してください。</li>
+              <li><strong>署名まわり：</strong>自分で署名する場合はBundle IDとプロビジョニングプロファイルの整合が必要です。LiveContainer運用ではiOS 27.3以降に追加のApp Group等が必要な場合があります。</li>
+              <li><strong>配布元：</strong><code>.ipa</code> は公式のReleasesから入手し、出所不明のファイルは避けてください。</li>
+            </ul>
+          </div>
+
+                    <h3>IPAの入手とサイドロード</h3>
           <p>
             GitHubの
             <a
               href="https://github.com/Mikasa-san/Samae/releases"
               target="_blank"
-              rel="noopener"
-              >Releases ページ</a
+              rel="noopener noreferrer"
+              >GitHub Releases（Samae）<span aria-hidden="true"> ↗</span><span class="sr-only">（外部サイト）</span></a
             >
             から最新の
             <code>Samae_&lt;version&gt;.ipa</code> をダウンロードし、<a
@@ -459,17 +500,23 @@
         </section>
       </main>
 
+      <nav class="related" aria-label="関連ガイド">
+        <h2>関連ガイド</h2>
+        <ul>
+            <li><a href="./lara-f2.html">Lara-F2</a><span>3アプリ制限回避とシステムカスタマイズ</span></li>
+            <li><a href="./jinsb.html">jinsb</a><span>ステータスバーやホーム画面まわりのTweak集</span></li>
+        </ul>
+      </nav>
+
       <footer>
+        <p>RightBerryは非公式のまとめサイトです。導入前に各ツールの一次情報を確認してください。</p>
         <p>
-          このサイトのデザイン・構成・コードは Gemini
-          と一緒に作成しています（内容は随時更新・確認中）。
-        </p>
-        <p>
+          最終更新: 2026-12-31 ・
           <a href="../">RightBerry トップへ戻る</a> ・
-          <a href="https://discord.gg/uh8eBaN5S8" target="_blank" rel="noopener"
-            >Discordで質問・不具合報告</a
-          >
+          <a href="https://github.com/rightberry/rightberry" target="_blank" rel="noopener noreferrer">GitHubリポジトリ（rightberry/rightberry）<span aria-hidden="true"> ↗</span><span class="sr-only">（外部サイト）</span></a> ・
+          <a href="https://discord.gg/uh8eBaN5S8" target="_blank" rel="noopener noreferrer">Discordで質問・不具合報告<span aria-hidden="true"> ↗</span><span class="sr-only">（外部サイト）</span></a>
         </p>
+        <p class="footer-credit">このサイトのデザイン・構成・コードは Gemini と一緒に作成しています（内容は随時更新・確認中）。</p>
       </footer>
     </div>
     <script src="../assets/ui.js"></script>

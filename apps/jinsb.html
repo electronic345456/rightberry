@@ -3,6 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="jinsbの対応環境（iOS 27.0〜27.2.1）と同梱・内蔵ソース機能、導入前に知っておく注意点のまとめ。" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://rightberry.github.io/rightberry/apps/jinsb.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RightBerry" />
+    <meta property="og:title" content="jinsb の対応環境と機能 | RightBerry" />
+    <meta property="og:description" content="jinsbの対応環境（iOS 27.0〜27.2.1）と同梱・内蔵ソース機能、導入前に知っておく注意点のまとめ。" />
+    <meta property="og:url" content="https://rightberry.github.io/rightberry/apps/jinsb.html" />
+    <meta property="og:image" content="https://rightberry.github.io/rightberry/assets/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>jinsb の対応環境と機能 | RightBerry</title>
     <style>
       :root {
@@ -171,38 +182,66 @@
     <link rel="stylesheet" href="../assets/ui.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main">本文へスキップ</a>
     <div class="wrap">
-      <a class="back" href="../">← ホームに戻る</a>
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a class="back" href="../">← ホーム</a>
+        <span aria-hidden="true">/</span>
+        <span>カスタマイズ</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">jinsb</span>
+      </nav>
 
       <header>
         <div class="meta">
+          <span class="badge badge-cat">カスタマイズ</span>
           <span class="badge">iOS / iPadOS</span>
           <span class="badge">iOS 27.0〜27.2.1</span>
           <span class="badge">更新日: 2026-12-31</span>
         </div>
-        <h1>jinsb</h1>
+        <div class="title-row"><span class="app-icon icon-jinsb" aria-hidden="true">j</span><h1>jinsb</h1></div>
         <p class="lead">
           対応環境と内蔵・ソース機能に絞った jinsb のまとめページです。
         </p>
+        <dl class="article-meta">
+          <div><dt>更新日</dt><dd><time datetime="2026-12-31">2026-12-31</time></dd></div>
+          <div><dt>カテゴリ</dt><dd>カスタマイズ</dd></div>
+          <div><dt>対応OS</dt><dd>iOS 27.0〜27.2.1</dd></div>
+          <div><dt>難易度</dt><dd>中〜高</dd></div>
+          <div><dt>リスク度</dt><dd>中〜高</dd></div>
+          <div><dt>所要時間目安</dt><dd>—（導入手順は本ページでは扱っていません）</dd></div>
+        </dl>
       </header>
 
-      <nav class="toc">
+      <div class="toc-wrap">
+      <nav class="toc" aria-label="目次">
         <strong>目次</strong>
         <a href="#env">1. 対応バージョン・環境</a>
         <a href="#builtin">2. 同梱されている機能（Built-in）</a>
         <a href="#source">3. 内蔵ソースの機能（Built-in source）</a>
         <a href="#other">4. その他の機能</a>
       </nav>
+      <span class="toc-hint" aria-hidden="true">目次は横にスクロールできます →</span>
+      </div>
 
-      <main>
+      <main id="main" tabindex="-1">
         <section id="env">
           <h2>1. 対応バージョン・環境</h2>
+          <div class="safety" role="note" aria-label="導入前の安全確認">
+            <h3>始める前に確認すること</h3>
+            <ul>
+              <li>本ページは対応環境と機能のまとめで、<strong>導入手順そのものは扱っていません</strong>。入手・署名方法は一次情報で確認してください。</li>
+              <li>未署名IPAのため、<code>arm64e</code> を保持できるツールでの署名が必要です。署名方法によっては起動できない場合があります。</li>
+              <li>開発者側の動作確認は iPhone Duo（iOS 27.1）基準とされています。端末やビルドが違う場合は不具合の可能性を前提に、<strong>事前にバックアップ</strong>を取ってください。</li>
+              <li>外部Tweakソースを追加する場合は、配布元が信頼できるかを確認してください。出所不明のソースやファイルは避けるのが無難です。</li>
+            </ul>
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>項目</th>
-                  <th>内容</th>
+                  <th scope="col">項目</th>
+                  <th scope="col">内容</th>
                 </tr>
               </thead>
               <tbody>
@@ -265,17 +304,23 @@
         </section>
       </main>
 
+      <nav class="related" aria-label="関連ガイド">
+        <h2>関連ガイド</h2>
+        <ul>
+            <li><a href="./lara-f2.html">Lara-F2</a><span>iOS 27.0〜27.2.1向けカスタマイズ／3アプリ制限回避</span></li>
+            <li><a href="./samae.html">Samae</a><span>壁紙・テーマ・MobileGestaltなどのオールインワン調整</span></li>
+        </ul>
+      </nav>
+
       <footer>
+        <p>RightBerryは非公式のまとめサイトです。導入前に各ツールの一次情報を確認してください。</p>
         <p>
-          このサイトのデザイン・構成・コードは Gemini
-          と一緒に作成しています（内容は随時更新・確認中）。
-        </p>
-        <p>
+          最終更新: 2026-12-31 ・
           <a href="../">RightBerry トップへ戻る</a> ・
-          <a href="https://discord.gg/uh8eBaN5S8" target="_blank" rel="noopener"
-            >Discordで質問・不具合報告</a
-          >
+          <a href="https://github.com/rightberry/rightberry" target="_blank" rel="noopener noreferrer">GitHubリポジトリ（rightberry/rightberry）<span aria-hidden="true"> ↗</span><span class="sr-only">（外部サイト）</span></a> ・
+          <a href="https://discord.gg/uh8eBaN5S8" target="_blank" rel="noopener noreferrer">Discordで質問・不具合報告<span aria-hidden="true"> ↗</span><span class="sr-only">（外部サイト）</span></a>
         </p>
+        <p class="footer-credit">このサイトのデザイン・構成・コードは Gemini と一緒に作成しています（内容は随時更新・確認中）。</p>
       </footer>
     </div>
     <script src="../assets/ui.js"></script>

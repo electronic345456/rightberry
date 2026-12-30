@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rightberry.github.io/rightberry/sitemap.xml
