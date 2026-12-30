@@ -3,6 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Lara-F2（iOS 27.0〜27.2.1向け）の機能、導入方法、カーネルR/W利用に伴うリスクをまとめたガイド。" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://rightberry.github.io/rightberry/apps/lara-f2.html" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RightBerry" />
+    <meta property="og:title" content="Lara-F2 の紹介と導入方法 | RightBerry" />
+    <meta property="og:description" content="Lara-F2（iOS 27.0〜27.2.1向け）の機能、導入方法、カーネルR/W利用に伴うリスクをまとめたガイド。" />
+    <meta property="og:url" content="https://rightberry.github.io/rightberry/apps/lara-f2.html" />
+    <meta property="og:image" content="https://rightberry.github.io/rightberry/assets/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>Lara-F2 の紹介と導入方法 | RightBerry</title>
     <style>
       :root {
@@ -197,37 +208,55 @@
     <link rel="stylesheet" href="../assets/ui.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main">本文へスキップ</a>
     <div class="wrap">
-      <a class="back" href="../">← ホームに戻る</a>
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a class="back" href="../">← ホーム</a>
+        <span aria-hidden="true">/</span>
+        <span>カスタマイズ</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Lara-F2</span>
+      </nav>
 
       <header>
         <div class="meta">
+          <span class="badge badge-cat">カスタマイズ</span>
           <span class="badge">iOS / iPadOS</span>
           <span class="badge">Alpha / Beta</span>
-          <span class="badge">更新日: 2026-12-28</span>
+          <span class="badge">更新日: 2026-12-31</span>
         </div>
-        <h1>Lara-F2</h1>
+        <div class="title-row"><span class="app-icon icon-lara" aria-hidden="true">L2</span><h1>Lara-F2</h1></div>
         <p class="lead">
           iOS 17〜26.0.1向けのカスタマイズツールボックス「Lara」を、iOS
           27.0〜27.2.1のカーネルR/Wエクスプロイト「Terminus」（ANEカーネル脆弱性）に移植したフォーク版です。
         </p>
+        <dl class="article-meta">
+          <div><dt>更新日</dt><dd><time datetime="2026-12-31">2026-12-31</time></dd></div>
+          <div><dt>カテゴリ</dt><dd>カスタマイズ</dd></div>
+          <div><dt>対応OS</dt><dd>iOS 27.0〜27.2.1（オリジナル版Laraは iOS 17〜26.0.1）</dd></div>
+          <div><dt>難易度</dt><dd>高</dd></div>
+          <div><dt>リスク度</dt><dd>高</dd></div>
+          <div><dt>所要時間目安</dt><dd>約15〜30分（バックアップ時間は別途）</dd></div>
+        </dl>
         <div class="links">
+          <span class="links-label">一次情報（公式リンク）：</span>
           <a
             href="https://github.com/Ping-2o/lara-f2"
             target="_blank"
-            rel="noopener"
-            >GitHub (Ping-2o/lara-f2) →</a
+            rel="noopener noreferrer"
+            >GitHubリポジトリ（Ping-2o/lara-f2）<span aria-hidden="true"> ↗</span><span class="sr-only">（外部サイト）</span></a
           >
           <a
             href="https://github.com/Ping-2o/lara-f2/releases"
             target="_blank"
-            rel="noopener"
-            >Releases ページ →</a
+            rel="noopener noreferrer"
+            >GitHub Releases（lara-f2）<span aria-hidden="true"> ↗</span><span class="sr-only">（外部サイト）</span></a
           >
         </div>
       </header>
 
-      <nav class="toc">
+      <div class="toc-wrap">
+      <nav class="toc" aria-label="目次">
         <strong>目次</strong>
         <a href="#overview">1. 何ができるか</a>
         <a href="#env">2. 対応環境</a>
@@ -235,8 +264,10 @@
         <a href="#features">4. 主な機能一覧</a>
         <a href="#risks">5. 注意点・リスク</a>
       </nav>
+      <span class="toc-hint" aria-hidden="true">目次は横にスクロールできます →</span>
+      </div>
 
-      <main>
+      <main id="main" tabindex="-1">
         <section id="overview">
           <h2>1. 何ができるか（主な特徴）</h2>
           <p>
@@ -265,9 +296,9 @@
             <table>
               <thead>
                 <tr>
-                  <th>ツール名</th>
-                  <th>対応OSバージョン</th>
-                  <th>利用するエクスプロイト</th>
+                  <th scope="col">ツール名</th>
+                  <th scope="col">対応OSバージョン</th>
+                  <th scope="col">利用するエクスプロイト</th>
                 </tr>
               </thead>
               <tbody>
@@ -292,13 +323,22 @@
 
         <section id="install">
           <h2>3. 導入方法と基本的な使い方</h2>
-          <ol>
+          <div class="safety safety-high" role="note" aria-label="導入前の安全確認">
+            <h3>始める前に確認すること（高リスク）</h3>
+            <ul>
+              <li><strong>必ずバックアップ：</strong>カーネルの読み書き（Kernel R/W）を利用するため、失敗すると端末が再起動（カーネルパニック）したり不安定になったりする可能性があります。導入前に必ずデータのバックアップを取ってください。</li>
+              <li><strong>対応確認：</strong>Alpha / Beta段階で更新が頻繁です。最新のReleaseノートで、自分の機種・iOSビルドが対応しているかを確認してください。</li>
+              <li><strong>Apple IDと制限：</strong>3アプリ制限を回避しても、Appleサーバー側の制限（7日間で10 App IDまで／7日ごとのリフレッシュ）は残ります。新しい <code>.ipa</code> を入れるたびに再適用も必要です。</li>
+              <li><strong>アップデートで塞がれる可能性：</strong>脆弱性（Terminus）に依存するため、iOSアップデート後は動かなくなる場合があります。</li>
+            </ul>
+          </div>
+                    <ol>
             <li>
               <strong>IPAファイルの入手：</strong>
               GitHubの公式リポジトリ（<a
                 href="https://github.com/Ping-2o/lara-f2/releases"
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 >Ping-2o/lara-f2 の Releases ページ</a
               >）から、最新の <code>lara-f2.ipa</code> をダウンロードします。
             </li>
@@ -445,17 +485,23 @@
         </section>
       </main>
 
+      <nav class="related" aria-label="関連ガイド">
+        <h2>関連ガイド</h2>
+        <ul>
+            <li><a href="./jinsb.html">jinsb</a><span>同じくiOS 27.0〜27.2.1向けのTweakツールボックス</span></li>
+            <li><a href="./sidestore-livecontainer.html">SideStore + LiveContainer</a><span>IPAのサイドロード基盤として使う構成</span></li>
+        </ul>
+      </nav>
+
       <footer>
+        <p>RightBerryは非公式のまとめサイトです。導入前に各ツールの一次情報を確認してください。</p>
         <p>
-          このサイトのデザイン・構成・コードは Gemini
-          と一緒に作成しています（内容は随時更新・確認中）。
-        </p>
-        <p>
+          最終更新: 2026-12-31 ・
           <a href="../">RightBerry トップへ戻る</a> ・
-          <a href="https://discord.gg/uh8eBaN5S8" target="_blank" rel="noopener"
-            >Discordで質問・不具合報告</a
-          >
+          <a href="https://github.com/rightberry/rightberry" target="_blank" rel="noopener noreferrer">GitHubリポジトリ（rightberry/rightberry）<span aria-hidden="true"> ↗</span><span class="sr-only">（外部サイト）</span></a> ・
+          <a href="https://discord.gg/uh8eBaN5S8" target="_blank" rel="noopener noreferrer">Discordで質問・不具合報告<span aria-hidden="true"> ↗</span><span class="sr-only">（外部サイト）</span></a>
         </p>
+        <p class="footer-credit">このサイトのデザイン・構成・コードは Gemini と一緒に作成しています（内容は随時更新・確認中）。</p>
       </footer>
     </div>
     <script src="../assets/ui.js"></script>

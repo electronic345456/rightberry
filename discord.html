@@ -3,6 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="RightBerryのDiscordサーバーの案内。iOSカスタマイズやサイドロードの質問、不具合報告、カスタマイズ共有の場です。" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://rightberry.github.io/rightberry/discord.html" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RightBerry" />
+    <meta property="og:title" content="Discordサーバーができました | RightBerry" />
+    <meta property="og:description" content="RightBerryのDiscordサーバーの案内。iOSカスタマイズやサイドロードの質問、不具合報告、カスタマイズ共有の場です。" />
+    <meta property="og:url" content="https://rightberry.github.io/rightberry/discord.html" />
+    <meta property="og:image" content="https://rightberry.github.io/rightberry/assets/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>Discordサーバーができました | RightBerry</title>
     <style>
       :root {
@@ -211,15 +222,20 @@
     </style>
   </head>
   <body>
+    <a class="skip-link" href="#main">本文へスキップ</a>
     <div class="wrap">
-      <a class="back" href="./">← ホームに戻る</a>
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <a class="back" href="./">← ホーム</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Discord</span>
+      </nav>
 
       <header>
         <h1><span style="display: inline-block">Discordサーバーが</span><span style="display: inline-block">できました</span></h1>
         <p class="lead">iOSの改造を、もっと色んな人に楽しんでもらうための場所です。</p>
       </header>
 
-      <main>
+      <main id="main" tabindex="-1">
         <section>
           <h2>このサーバーについて</h2>
           <p>
@@ -235,8 +251,8 @@
         </section>
 
         <section class="center">
-          <a class="join" href="https://discord.gg/uh8eBaN5S8" target="_blank" rel="noopener">Discordに参加する</a>
-          <iframe class="widget" title="Discordサーバーのウィジェット"
+          <a class="join" href="https://discord.gg/uh8eBaN5S8" target="_blank" rel="noopener noreferrer">Discordに参加する<span aria-hidden="true"> ↗</span><span class="sr-only">（外部サイト）</span></a>
+          <iframe class="widget" loading="lazy" referrerpolicy="no-referrer" title="Discordサーバーのウィジェット"
             src="https://discord.com/widget?id=1587104044302729351&amp;theme=dark"
             allowtransparency="true"
             sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
@@ -244,7 +260,14 @@
       </main>
 
       <footer>
-        <p><a href="./">RightBerry トップへ戻る</a></p>
+        <p>RightBerryは非公式のまとめサイトです。導入前に各ツールの一次情報を確認してください。</p>
+        <p>
+          最終更新: 2026-12-31 ・
+          <a href="./">RightBerry トップへ戻る</a> ・
+          <a href="https://github.com/rightberry/rightberry" target="_blank" rel="noopener noreferrer">GitHubリポジトリ（rightberry/rightberry）<span aria-hidden="true"> ↗</span><span class="sr-only">（外部サイト）</span></a> ・
+          <a href="https://discord.gg/uh8eBaN5S8" target="_blank" rel="noopener noreferrer">Discordで質問・不具合報告<span aria-hidden="true"> ↗</span><span class="sr-only">（外部サイト）</span></a>
+        </p>
+        <p class="footer-credit">このサイトのデザイン・構成・コードは Gemini と一緒に作成しています（内容は随時更新・確認中）。</p>
       </footer>
     </div>
     <script src="assets/ui.js"></script>

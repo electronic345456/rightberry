@@ -3,6 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="RightBerryは、iOS / iPadOS向けサイドロード・カスタマイズツールの紹介と導入手順、対応OS、注意点をまとめた非公式ガイドです。" />
+    <meta name="theme-color" content="#0f172a" />
+    <link rel="canonical" href="https://rightberry.github.io/rightberry/" />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RightBerry" />
+    <meta property="og:title" content="RightBerry - アプリ紹介・導入ガイド" />
+    <meta property="og:description" content="RightBerryは、iOS / iPadOS向けサイドロード・カスタマイズツールの紹介と導入手順、対応OS、注意点をまとめた非公式ガイドです。" />
+    <meta property="og:url" content="https://rightberry.github.io/rightberry/" />
+    <meta property="og:image" content="https://rightberry.github.io/rightberry/assets/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
     <title>RightBerry - アプリ紹介・導入ガイド</title>
     <style>
       :root {
@@ -210,98 +221,116 @@
     <link rel="stylesheet" href="assets/ui.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main">本文へスキップ</a>
     <div class="wrap">
       <header>
-        <h1>RightBerry</h1>
+        <div class="title-row">
+          <img class="site-logo" src="assets/favicon.svg" alt="" width="44" height="44" />
+          <h1>RightBerry</h1>
+        </div>
         <p class="lead">
-          便利なアプリの紹介と、導入・初期設定の手順を分かりやすくまとめています。
+          iOS / iPadOS向けのサイドロード・カスタマイズツールの紹介と、導入・初期設定の手順、対応OS、注意点をまとめています。
         </p>
         <div class="credit-pill">Geminiと一緒に制作・構成中</div>
-        <a class="news" href="./discord.html">🎉 Discordサーバーができました！ →</a>
+        <p class="discord-notice">
+          <span aria-hidden="true">💬</span>
+          質問・不具合報告は <a href="./discord.html">Discordサーバー</a> でも受け付けています。
+        </p>
       </header>
 
       <div class="controls">
-        <div class="tabs" id="tabs">
-          <button class="tab-btn active" data-cat="all">すべて</button>
-          <button class="tab-btn" data-cat="便利ツール">便利ツール</button>
+        <div class="tabs" id="tabs" role="group" aria-label="カテゴリで絞り込む">
+          <button type="button" class="tab-btn active" data-cat="all" aria-pressed="true">すべて <span class="tab-count">5</span></button>
+          <button type="button" class="tab-btn" data-cat="サイドロード" aria-pressed="false">サイドロード <span class="tab-count">3</span></button>
+          <button type="button" class="tab-btn" data-cat="カスタマイズ" aria-pressed="false">カスタマイズ <span class="tab-count">3</span></button>
         </div>
-        <input
-          type="search"
-          id="search"
-          class="search-input"
-          placeholder="アプリ名や用途で検索..."
-        />
+        <div class="search-wrap">
+          <label class="sr-only" for="search">アプリ名や用途で検索</label>
+          <input
+            type="search"
+            id="search"
+            class="search-input"
+            placeholder="アプリ名や用途で検索..."
+            autocomplete="off"
+          />
+          <button type="button" class="reset-btn" data-reset-filter>条件をリセット</button>
+        </div>
       </div>
+      <p class="result-count" id="result-count" aria-live="polite">5件のガイドを表示中</p>
 
-      <main class="grid" id="app-grid">
-
-<a class="card" href="./apps/jinsb.html" data-cat="便利ツール">
-  <div class="card-top">
-    <span class="badge">便利ツール</span>
-    <span class="os">iOS 27.0〜27.2.1</span>
-  </div>
-  <h2>jinsb</h2>
-  <p>NetHUDやCylinder、Sourcesタブなどを備えたiOS 27.0〜27.2.1向けTweakツールボックス。</p>
-  <span class="card-link">詳細を見る →</span>
-</a>
-
-
-        <a class="card" href="./apps/sideinstaller.html" data-cat="便利ツール">
+      <main id="main" tabindex="-1">
+      <div class="grid" id="app-grid">
+        <a class="card" href="./apps/jinsb.html" data-cat="カスタマイズ" data-search="tweak net hud cylinder atria milkyway ステータスバー ホーム画面">
           <div class="card-top">
-            <span class="badge">便利ツール</span>
-            <span class="os">iOS / iPadOS</span>
+            <span class="card-id"><span class="app-icon icon-jinsb" aria-hidden="true">j</span><span class="badge">カスタマイズ</span></span>
+            <span class="os">iOS 27.0〜27.2.1</span>
+          </div>
+          <h2>jinsb</h2>
+          <p>NetHUDやCylinder、Sourcesタブなどを備えたiOS 27.0〜27.2.1向けTweakツールボックス。</p>
+          <span class="card-meta">難易度：中〜高 ・ リスク度：中〜高</span>
+          <span class="card-link">詳細を見る →</span>
+        </a>
+        <a class="card" href="./apps/sideinstaller.html" data-cat="サイドロード" data-search="ipa 署名 ペアリング pc不要 altstore sidestore livecontainer">
+          <div class="card-top">
+            <span class="card-id"><span class="app-icon icon-sideinstaller" aria-hidden="true">SI</span><span class="badge">サイドロード</span></span>
+            <span class="os">iOS / iPadOS 17.4以降</span>
           </div>
           <h2>SideInstaller</h2>
-          <p>
-            PC/Mac不要で端末単体からサイドロード基盤や .ipa
-            の署名・導入を行えるオープンソースツール。
-          </p>
+          <p>iOS 27.0以降はPC/Mac不要で端末単体から、17.4〜26系は事前ペアリング後に、サイドロード基盤や .ipa の署名・導入を行えるオープンソースツール。</p>
+          <span class="card-meta">難易度：中 ・ リスク度：中</span>
           <span class="card-link">導入手順を見る →</span>
         </a>
-
-        <a
-          class="card"
-          href="./apps/sidestore-livecontainer.html"
-          data-cat="便利ツール"
-        >
+        <a class="card" href="./apps/sidestore-livecontainer.html" data-cat="サイドロード" data-search="ipa 3アプリ 7日 リフレッシュ 署名更新 コンテナ">
           <div class="card-top">
-            <span class="badge">便利ツール</span>
+            <span class="card-id"><span class="app-icon icon-sidestore" aria-hidden="true">SL</span><span class="badge">サイドロード</span></span>
             <span class="os">iOS / iPadOS</span>
           </div>
           <h2>SideStore + LiveContainer</h2>
-          <p>
-            無料Apple
-            IDの「3アプリ上限」と「7日ごとの署名更新」の手間を最小化する、定番のサイドロード環境構成。
-          </p>
+          <p>無料Apple IDの「3アプリ上限」と「7日ごとの署名更新」の手間を最小化する、定番のサイドロード環境構成。</p>
+          <span class="card-meta">難易度：中 ・ リスク度：中</span>
           <span class="card-link">導入手順を見る →</span>
         </a>
-
-        <a class="card" href="./apps/lara-f2.html" data-cat="便利ツール">
+        <a class="card" href="./apps/lara-f2.html" data-cat="カスタマイズ サイドロード" data-search="3アプリ制限 bypass terminus カーネル tweak mobilegestalt テーマ">
           <div class="card-top">
-            <span class="badge">便利ツール</span>
+            <span class="card-id"><span class="app-icon icon-lara" aria-hidden="true">L2</span><span class="badge">カスタマイズ</span></span>
             <span class="os">iOS 27.0〜27.2.1</span>
           </div>
           <h2>Lara-F2</h2>
-          <p>
-            脱獄不要で3アプリ制限回避やUI・システムカスタマイズを行える、Terminus移植版ツールボックス。
-          </p>
+          <p>脱獄不要で3アプリ制限回避やUI・システムカスタマイズを行える、Terminus移植版ツールボックス。</p>
+          <span class="card-meta">難易度：高 ・ リスク度：高</span>
           <span class="card-link">導入手順を見る →</span>
         </a>
-
-        <a class="card" href="./apps/samae.html" data-cat="便利ツール">
+        <a class="card" href="./apps/samae.html" data-cat="カスタマイズ" data-search="壁紙 テーマ mobilegestalt liquid glass アイコン ステータスバー">
           <div class="card-top">
-            <span class="badge">便利ツール</span>
-            <span class="os">iOS 26.0〜27.4b1</span>
+            <span class="card-id"><span class="app-icon icon-samae" aria-hidden="true">Sa</span><span class="badge">カスタマイズ</span></span>
+            <span class="os">iOS 26.0〜27.4 beta 1</span>
           </div>
           <h2>Samae</h2>
-          <p>
-            脱獄不要で壁紙・テーマ・MobileGestalt・システム調整までまとめて扱えるオールインワンツール。
-          </p>
+          <p>脱獄不要で壁紙・テーマ・MobileGestalt・システム調整までまとめて扱えるオールインワンツール。</p>
+          <span class="card-meta">難易度：中 ・ リスク度：中〜高</span>
           <span class="card-link">導入手順を見る →</span>
         </a>
-      </main>
+      </div>
 
-      <p class="empty" id="empty-msg">該当するアプリが見つかりませんでした。</p>
+      <p class="empty" id="empty-msg" hidden>
+          該当するガイドが見つかりませんでした。
+          <button type="button" class="reset-btn" data-reset-filter>条件をリセット</button>
+        </p>
+
+        <section class="about" id="about" aria-labelledby="about-heading">
+          <h2 id="about-heading">このサイトについて・免責と情報の鮮度</h2>
+          <p>
+            RightBerryは、iOS / iPadOS向けサイドロード・カスタマイズツールの紹介と導入手順をまとめた<strong>非公式</strong>の個人サイトです。各ツールやAppleとは関係ありません。
+          </p>
+          <ul>
+            <li><strong>一次情報の確認：</strong>配布経路・対応バージョン・手順は時期や環境で変わります。導入前に、各記事の「一次情報（公式リンク）」から最新の案内を確認してください。</li>
+            <li><strong>情報の鮮度：</strong>各記事の冒頭に更新日・対応OS・難易度・リスク度を表示しています。更新日より後にツール側が変わっている場合があります。</li>
+            <li><strong>バックアップ：</strong>システムに手を加えるツールでは、作業前に必ず端末のバックアップを取ってください。</li>
+            <li><strong>自己責任：</strong>サイドロードやシステムカスタマイズは、証明書の失効、アカウント制限、端末の不安定化などのリスクを伴います。実施するかどうかは、リスクを理解したうえでご自身で判断してください。</li>
+            <li><strong>検証範囲：</strong>記事中の対応範囲は各ツールの公開情報に基づくまとめで、すべての端末・ビルドでの動作を保証するものではありません。</li>
+          </ul>
+        </section>
+      </main>
 
       <footer>
         <p>
@@ -309,55 +338,13 @@
           と一緒に作成しています（内容は随時更新・確認中）。
         </p>
         <p>
-          最終更新: 2026-12-28 ・
-          <a
-            href="https://github.com/electronic345456/rightberry"
-            target="_blank"
-            rel="noopener"
-            >GitHub</a
-          >
-          ・
-          <a href="https://discord.gg/uh8eBaN5S8" target="_blank" rel="noopener"
-            >Discordで質問・不具合報告</a
-          >
+          最終更新: <time datetime="2026-12-31">2026-12-31</time> ・
+          <a href="https://github.com/rightberry/rightberry" target="_blank" rel="noopener noreferrer">GitHubリポジトリ（rightberry/rightberry）<span aria-hidden="true"> ↗</span><span class="sr-only">（外部サイト）</span></a> ・
+          <a href="https://discord.gg/uh8eBaN5S8" target="_blank" rel="noopener noreferrer">Discordで質問・不具合報告<span aria-hidden="true"> ↗</span><span class="sr-only">（外部サイト）</span></a>
         </p>
       </footer>
     </div>
 
-    <script>
-      const tabs = document.querySelectorAll(".tab-btn");
-      const searchInput = document.getElementById("search");
-      const cards = document.querySelectorAll(".card");
-      const emptyMsg = document.getElementById("empty-msg");
-      let currentCat = "all";
-
-      function filterCards() {
-        const q = searchInput.value.trim().toLowerCase();
-        let visibleCount = 0;
-
-        cards.forEach((card) => {
-          const matchCat =
-            currentCat === "all" || card.dataset.cat === currentCat;
-          const matchText = card.innerText.toLowerCase().includes(q);
-          const show = matchCat && matchText;
-          card.style.display = show ? "flex" : "none";
-          if (show) visibleCount++;
-        });
-
-        emptyMsg.style.display = visibleCount === 0 ? "block" : "none";
-      }
-
-      tabs.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          tabs.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          currentCat = btn.dataset.cat;
-          filterCards();
-        });
-      });
-
-      searchInput.addEventListener("input", filterCards);
-    </script>
     <script src="assets/ui.js"></script>
   </body>
 </html>
