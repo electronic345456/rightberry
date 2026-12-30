@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>jinsb の対応環境と機能 | RightBerry</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: #111827;
+        --text: #e5e7eb;
+        --muted: #9ca3af;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.12);
+        --border: #1f2937;
+        --code-bg: #020617;
+        --warn-bg: rgba(245, 158, 11, 0.12);
+        --warn-border: #f59e0b;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Noto Sans JP",
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.78;
+      }
+      .wrap {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 24px 20px 64px;
+      }
+      .back {
+        display: inline-block;
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.9rem;
+        margin-bottom: 14px;
+      }
+      .back:hover {
+        text-decoration: underline;
+      }
+      header {
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 18px;
+        margin-bottom: 22px;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .badge {
+        font-size: 0.78rem;
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 600;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.9rem;
+      }
+      .lead {
+        margin: 0;
+        color: var(--muted);
+      }
+      nav.toc {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 22px;
+      }
+      nav.toc strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.9rem;
+      }
+      nav.toc a {
+        display: inline-block;
+        margin-right: 14px;
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+      nav.toc a:hover {
+        text-decoration: underline;
+      }
+      section {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 18px;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 1.32rem;
+      }
+      h3 {
+        margin: 18px 0 8px;
+        font-size: 1.06rem;
+      }
+      ul,
+      ol {
+        padding-left: 22px;
+        margin: 8px 0;
+      }
+      li {
+        margin-bottom: 8px;
+      }
+      a {
+        color: var(--accent);
+      }
+      code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        background: rgba(148, 163, 184, 0.14);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.88em;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin-top: 14px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 520px;
+        font-size: 0.92rem;
+      }
+      th,
+      td {
+        border: 1px solid var(--border);
+        padding: 10px 12px;
+        text-align: left;
+      }
+      th {
+        background: rgba(56, 189, 248, 0.08);
+        color: var(--text);
+        font-weight: 600;
+      }
+      .note {
+        border-left: 4px solid var(--accent);
+        background: var(--accent-soft);
+        padding: 12px 14px;
+        border-radius: 6px;
+        margin: 14px 0;
+        font-size: 0.93rem;
+      }
+      footer {
+        color: var(--muted);
+        font-size: 0.82rem;
+        text-align: center;
+        margin-top: 40px;
+        border-top: 1px solid var(--border);
+        padding-top: 18px;
+      }
+    </style>
+    <link rel="stylesheet" href="../assets/ui.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <a class="back" href="../">← ホームに戻る</a>
+
+      <header>
+        <div class="meta">
+          <span class="badge">iOS / iPadOS</span>
+          <span class="badge">iOS 27.0〜27.2.1</span>
+          <span class="badge">更新日: 2026-12-31</span>
+        </div>
+        <h1>jinsb</h1>
+        <p class="lead">
+          対応環境と内蔵・ソース機能に絞った jinsb のまとめページです。
+        </p>
+      </header>
+
+      <nav class="toc">
+        <strong>目次</strong>
+        <a href="#env">1. 対応バージョン・環境</a>
+        <a href="#builtin">2. 同梱されている機能（Built-in）</a>
+        <a href="#source">3. 内蔵ソースの機能（Built-in source）</a>
+        <a href="#other">4. その他の機能</a>
+      </nav>
+
+      <main>
+        <section id="env">
+          <h2>1. 対応バージョン・環境</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>項目</th>
+                  <th>内容</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>対応iOS</strong></td>
+                  <td>iOS 27.0 〜 27.2.1</td>
+                </tr>
+                <tr>
+                  <td><strong>対応デバイス</strong></td>
+                  <td>全デバイス対応（最新ビルドでは <code>jinsb.ipa</code> 1ファイルに統合）</td>
+                </tr>
+                <tr>
+                  <td><strong>開発者テスト環境</strong></td>
+                  <td>iPhone Duo（iOS 27.1）のみ</td>
+                </tr>
+                <tr>
+                  <td><strong>配布形式</strong></td>
+                  <td>未署名IPA（<code>arm64e</code> を保持できるツールでの署名が必要）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="note">
+            <strong>補足：</strong> 開発者側の動作確認は iPhone Duo（iOS 27.1）基準のため、端末やビルドによっては挙動が異なる場合があります。
+          </div>
+        </section>
+
+        <section id="builtin">
+          <h2>2. 同梱されている機能（Built-in）</h2>
+          <ul>
+            <li><strong>NetHUD：</strong> ステータスバーにアップロード・ダウンロード速度を表示</li>
+            <li><strong>2nd：</strong> ステータスバーの時計の下に日付を表示</li>
+            <li><strong>MilkyWay：</strong> アプリスイッチャー長押しでアプリをフローティングウィンドウ表示</li>
+            <li><strong>Atria：</strong> ホーム画面のレイアウトカスタマイズ（デフォルトではオフ）</li>
+            <li><strong>Cylinder：</strong> ホーム画面のページ切り替えエフェクト（Luaスクリプト対応）</li>
+            <li><strong>Dock5：</strong> iPhone Duoのドックに5つのアイコンを配置</li>
+            <li><strong>DuoMirror：</strong> 左手操作用（iPhone Duoのドックを左端配置＋簡易アクセス対応）</li>
+          </ul>
+        </section>
+
+        <section id="source">
+          <h2>3. 内蔵ソースの機能（Built-in source）</h2>
+          <ul>
+            <li><strong>ClearDock：</strong> ドック背後のガラス調背景（ブラー）を削除</li>
+            <li><strong>LabelFade：</strong> アイコン下のアプリ名をフェードまたは非表示</li>
+            <li><strong>NoPageDots：</strong> ホーム画面のページドットを非表示</li>
+          </ul>
+        </section>
+
+        <section id="other">
+          <h2>4. その他の機能</h2>
+          <ul>
+            <li>
+              <strong>Sourcesタブ：</strong> アドレス（URL）指定による外部Tweakソースの追加・閲覧・インストール・更新・削除
+            </li>
+            <li>
+              <strong>自作ソース対応：</strong> <code>source_template/</code> と <code>tools/make_source.py</code> で独自ソースを構築可能
+            </li>
+          </ul>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          このサイトのデザイン・構成・コードは Gemini
+          と一緒に作成しています（内容は随時更新・確認中）。
+        </p>
+        <p>
+          <a href="../">RightBerry トップへ戻る</a> ・
+          <a href="https://discord.gg/uh8eBaN5S8" target="_blank" rel="noopener"
+            >Discordで質問・不具合報告</a
+          >
+        </p>
+      </footer>
+    </div>
+    <script src="../assets/ui.js"></script>
+  </body>
+</html>
