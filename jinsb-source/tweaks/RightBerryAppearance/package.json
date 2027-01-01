@@ -1,0 +1,822 @@
+{
+ "id": "com.rightberry.appearance",
+ "name": "RightBerry Appearance",
+ "version": "0.1.0",
+ "author": "RightBerry",
+ "description": "ステータスバー・ロック画面・Dock・バッジ・フォルダ・アイコン名・ホームバー・Dynamic Islandの見た目を細かく設定できる日本語Tweak。今日の通信量表示付き。",
+ "section": "Appearance",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "色は RRGGBB（例: FF3B30）で入力。空欄 = 標準のまま変更しません。"
+  },
+  {
+   "key": "reset_all",
+   "title": "全設定を初期値に戻す",
+   "kind": "action"
+  },
+  {
+   "kind": "note",
+   "title": "【ステータスバー】"
+  },
+  {
+   "key": "sb_on",
+   "title": "ステータスバー設定を有効化",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "sb_clock_color",
+   "title": "時計の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "sb_clock_target",
+   "title": "色を変える対象",
+   "kind": "choice",
+   "default": "時計のみ",
+   "options": [
+    "時計のみ",
+    "全テキスト"
+   ]
+  },
+  {
+   "key": "sb_clock_alpha",
+   "title": "時計の不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "sb_carrier_hide",
+   "title": "キャリア名を隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "sb_wifi_alpha",
+   "title": "Wi-Fiアイコンの不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "sb_wifi_hide",
+   "title": "Wi-Fiアイコンを隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "sb_cell_alpha",
+   "title": "電波アイコンの不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "sb_cell_hide",
+   "title": "電波アイコンを隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "sb_signal_color",
+   "title": "Wi-Fi・電波の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "sb_batt_body_color",
+   "title": "電池の外枠の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "sb_batt_fill_color",
+   "title": "電池の残量バーの色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "sb_batt_pin_color",
+   "title": "電池の突起の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "sb_batt_inactive_color",
+   "title": "電池の空き部分の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "sb_batt_low_color",
+   "title": "電池が少ないときの色 (RRGGBB)",
+   "kind": "text",
+   "default": "FF3B30"
+  },
+  {
+   "key": "sb_batt_low_threshold",
+   "title": "少ないとみなす残量 (%)",
+   "kind": "slider",
+   "default": 20,
+   "min": 0,
+   "max": 50,
+   "step": 1
+  },
+  {
+   "key": "sb_batt_charge_color",
+   "title": "充電中の電池の色 (RRGGBB)",
+   "kind": "text",
+   "default": "34C759"
+  },
+  {
+   "key": "sb_batt_percent",
+   "title": "電池残量の数字",
+   "kind": "choice",
+   "default": "標準",
+   "options": [
+    "標準",
+    "表示",
+    "非表示"
+   ]
+  },
+  {
+   "key": "sb_batt_rounded",
+   "title": "電池の形",
+   "kind": "choice",
+   "default": "標準",
+   "options": [
+    "標準",
+    "丸く",
+    "四角く"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "【今日の通信量表示】traffic() で積算します（Wi-Fi+モバイル合算）。"
+  },
+  {
+   "key": "tr_on",
+   "title": "通信量表示を有効化",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "tr_format",
+   "title": "表示内容",
+   "kind": "choice",
+   "default": "今日の合計",
+   "options": [
+    "今日の合計",
+    "受信のみ",
+    "送信のみ",
+    "現在の速度",
+    "合計+速度"
+   ]
+  },
+  {
+   "key": "tr_pos",
+   "title": "表示位置",
+   "kind": "choice",
+   "default": "島の下",
+   "options": [
+    "島の下",
+    "島の右",
+    "ステータスバー中央"
+   ]
+  },
+  {
+   "key": "tr_x",
+   "title": "横位置の調整 (pt)",
+   "kind": "slider",
+   "default": 0,
+   "min": -200,
+   "max": 200,
+   "step": 1
+  },
+  {
+   "key": "tr_y",
+   "title": "縦位置の調整 (pt)",
+   "kind": "slider",
+   "default": 0,
+   "min": -20,
+   "max": 160,
+   "step": 1
+  },
+  {
+   "key": "tr_size",
+   "title": "文字サイズ (pt)",
+   "kind": "slider",
+   "default": 11,
+   "min": 8,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "key": "tr_color",
+   "title": "文字の色 (RRGGBB)",
+   "kind": "text",
+   "default": "FFFFFF"
+  },
+  {
+   "key": "tr_bg_color",
+   "title": "背景の色 (RRGGBB)",
+   "kind": "text",
+   "default": "000000"
+  },
+  {
+   "key": "tr_bg_alpha",
+   "title": "背景の不透明度 (%)",
+   "kind": "slider",
+   "default": 35,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "tr_corner",
+   "title": "背景の角丸 (pt)",
+   "kind": "slider",
+   "default": 8,
+   "min": 0,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "key": "tr_reset",
+   "title": "今日の通信量をリセット",
+   "kind": "action"
+  },
+  {
+   "key": "tr_state",
+   "title": "通信量の保存データ（触らないでください）",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "kind": "note",
+   "title": "【ロック画面】"
+  },
+  {
+   "key": "ls_on",
+   "title": "ロック画面設定を有効化",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "ls_clock_alpha",
+   "title": "時計の不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "ls_date_alpha",
+   "title": "日付の不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "ls_quick_alpha",
+   "title": "ライト・カメラボタンの不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "ls_quick_hide",
+   "title": "ライト・カメラボタンを隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "ls_lock_hide",
+   "title": "Face IDの錠アイコンを隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "ls_lock_color",
+   "title": "錠アイコンの色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "ls_lock_scale",
+   "title": "錠アイコンの大きさ (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 40,
+   "max": 180,
+   "step": 5
+  },
+  {
+   "key": "ls_lock_x",
+   "title": "錠アイコンの横位置 (pt)",
+   "kind": "slider",
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 2
+  },
+  {
+   "key": "ls_lock_y",
+   "title": "錠アイコンの縦位置 (pt)",
+   "kind": "slider",
+   "default": 0,
+   "min": -60,
+   "max": 600,
+   "step": 2
+  },
+  {
+   "key": "ls_sb_alpha",
+   "title": "ロック画面のステータスバー不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "kind": "note",
+   "title": "【Dock】列数などのレイアウトはAtriaと競合するため変更しません。"
+  },
+  {
+   "key": "dock_on",
+   "title": "Dock設定を有効化",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "dock_bg_alpha",
+   "title": "Dock背景の不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "dock_glass",
+   "title": "Dock背景のガラス",
+   "kind": "choice",
+   "default": "標準",
+   "options": [
+    "標準",
+    "除去",
+    "クリア",
+    "通常"
+   ]
+  },
+  {
+   "key": "dock_bg_color",
+   "title": "Dock背景の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "dock_corner_on",
+   "title": "Dock背景の角丸を変更する",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "dock_corner",
+   "title": "Dock背景の角丸 (pt)",
+   "kind": "slider",
+   "default": 30,
+   "min": 0,
+   "max": 60,
+   "step": 1
+  },
+  {
+   "key": "dock_border_w",
+   "title": "Dock枠線の太さ (pt)",
+   "kind": "slider",
+   "default": 0,
+   "min": 0,
+   "max": 5,
+   "step": 0.5
+  },
+  {
+   "key": "dock_border_color",
+   "title": "Dock枠線の色 (RRGGBB)",
+   "kind": "text",
+   "default": "FFFFFF"
+  },
+  {
+   "key": "dock_shadow_on",
+   "title": "Dockの影を変更する",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "dock_shadow_op",
+   "title": "Dockの影の濃さ (%)",
+   "kind": "slider",
+   "default": 35,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "dock_shadow_radius",
+   "title": "Dockの影のぼかし (pt)",
+   "kind": "slider",
+   "default": 12,
+   "min": 0,
+   "max": 40,
+   "step": 1
+  },
+  {
+   "key": "dock_search_hide",
+   "title": "検索ピルを隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "kind": "note",
+   "title": "【バッジ】"
+  },
+  {
+   "key": "badge_on",
+   "title": "バッジ設定を有効化",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "badge_color",
+   "title": "バッジ背景の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "badge_text_color",
+   "title": "バッジ数字の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "badge_alpha",
+   "title": "バッジの不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "badge_dot",
+   "title": "数字を隠してドット化する",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "badge_scale",
+   "title": "バッジの大きさ (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 40,
+   "max": 160,
+   "step": 5
+  },
+  {
+   "key": "badge_x",
+   "title": "バッジの横位置 (pt)",
+   "kind": "slider",
+   "default": 0,
+   "min": -20,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "key": "badge_y",
+   "title": "バッジの縦位置 (pt)",
+   "kind": "slider",
+   "default": 0,
+   "min": -20,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "kind": "note",
+   "title": "【フォルダ】"
+  },
+  {
+   "key": "folder_on",
+   "title": "フォルダ設定を有効化",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "folder_closed_alpha",
+   "title": "閉じたフォルダ背景の不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "folder_open_alpha",
+   "title": "開いたフォルダ背景の不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "folder_glass_remove",
+   "title": "閉じたフォルダのガラスを除去",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "folder_corner_on",
+   "title": "フォルダ背景の角丸を変更する",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "folder_corner",
+   "title": "フォルダ背景の角丸 (pt)",
+   "kind": "slider",
+   "default": 24,
+   "min": 0,
+   "max": 60,
+   "step": 1
+  },
+  {
+   "key": "folder_mini_alpha",
+   "title": "フォルダ内ミニアイコンの不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "folder_name_hide",
+   "title": "フォルダ名を隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "kind": "note",
+   "title": "【アイコン名】"
+  },
+  {
+   "key": "label_on",
+   "title": "アイコン名設定を有効化",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "label_home_alpha",
+   "title": "ホーム画面の名前の不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "label_dock_alpha",
+   "title": "Dock内の名前の不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "label_home_hide",
+   "title": "ホーム画面の名前を隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "label_dock_hide",
+   "title": "Dock内の名前を隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "label_color",
+   "title": "ホーム画面の名前の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "label_dock_color",
+   "title": "Dock内の名前の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "label_shadow_on",
+   "title": "名前の影を変更する",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "label_shadow_color",
+   "title": "名前の影の色 (RRGGBB)",
+   "kind": "text",
+   "default": "000000"
+  },
+  {
+   "key": "label_shadow_op",
+   "title": "名前の影の濃さ (%)",
+   "kind": "slider",
+   "default": 60,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "label_shadow_radius",
+   "title": "名前の影のぼかし (pt)",
+   "kind": "slider",
+   "default": 3,
+   "min": 0,
+   "max": 10,
+   "step": 0.5
+  },
+  {
+   "key": "label_widget_hide",
+   "title": "ウィジェット名を隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "kind": "note",
+   "title": "【ホームバー】アプリ内は対象外です。"
+  },
+  {
+   "key": "bar_on",
+   "title": "ホームバー設定を有効化",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "bar_home_alpha",
+   "title": "ホーム画面バーの不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "bar_lock_alpha",
+   "title": "ロック画面バーの不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "bar_home_hide",
+   "title": "ホーム画面バーを隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "bar_lock_hide",
+   "title": "ロック画面バーを隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "bar_color",
+   "title": "ホームバーの色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "bar_thick",
+   "title": "ホームバーの太さ (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 20,
+   "max": 300,
+   "step": 5
+  },
+  {
+   "kind": "note",
+   "title": "【Dynamic Island】Live Activity表示中にも再適用します。"
+  },
+  {
+   "key": "di_on",
+   "title": "Dynamic Island設定を有効化",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "di_alpha",
+   "title": "島の背景の不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "di_glass",
+   "title": "島のガラス",
+   "kind": "choice",
+   "default": "標準",
+   "options": [
+    "標準",
+    "クリア",
+    "通常",
+    "除去"
+   ]
+  },
+  {
+   "key": "di_glow_on",
+   "title": "島の枠グロー（影）を有効化",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "di_glow_color",
+   "title": "グローの色 (RRGGBB)",
+   "kind": "text",
+   "default": "64D2FF"
+  },
+  {
+   "key": "di_glow_strength",
+   "title": "グローの強さ (%)",
+   "kind": "slider",
+   "default": 60,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "di_glow_radius",
+   "title": "グローのぼかし (pt)",
+   "kind": "slider",
+   "default": 16,
+   "min": 0,
+   "max": 40,
+   "step": 1
+  },
+  {
+   "key": "di_border_w",
+   "title": "島の枠線の太さ (pt)",
+   "kind": "slider",
+   "default": 0,
+   "min": 0,
+   "max": 5,
+   "step": 0.5
+  },
+  {
+   "key": "di_border_color",
+   "title": "島の枠線の色 (RRGGBB)",
+   "kind": "text",
+   "default": "FFFFFF"
+  },
+  {
+   "key": "di_charge_color",
+   "title": "充電中のグロー・枠の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "di_play_color",
+   "title": "再生中のグロー・枠の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "di_priority",
+   "title": "色連動の優先順位",
+   "kind": "choice",
+   "default": "充電優先",
+   "options": [
+    "充電優先",
+    "再生優先"
+   ]
+  }
+ ]
+}

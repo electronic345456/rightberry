@@ -1,0 +1,823 @@
+{
+ "id": "com.rightberry.appearance",
+ "name": "RightBerry Appearance",
+ "version": "0.1.0",
+ "author": "RightBerry",
+ "description": "ステータスバー・ロック画面・Dock・バッジ・フォルダ・アイコン名・ホームバー・Dynamic Islandの見た目を細かく設定できる日本語Tweak。今日の通信量表示付き。",
+ "section": "Appearance",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "色は RRGGBB（例: FF3B30）で入力。空欄 = 標準のまま変更しません。"
+  },
+  {
+   "key": "reset_all",
+   "title": "全設定を初期値に戻す",
+   "kind": "action"
+  },
+  {
+   "kind": "note",
+   "title": "【ステータスバー】"
+  },
+  {
+   "key": "sb_on",
+   "title": "ステータスバー設定を有効化",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "sb_clock_color",
+   "title": "時計の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "sb_clock_target",
+   "title": "色を変える対象",
+   "kind": "choice",
+   "default": "時計のみ",
+   "options": [
+    "時計のみ",
+    "全テキスト"
+   ]
+  },
+  {
+   "key": "sb_clock_alpha",
+   "title": "時計の不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "sb_carrier_hide",
+   "title": "キャリア名を隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "sb_wifi_alpha",
+   "title": "Wi-Fiアイコンの不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "sb_wifi_hide",
+   "title": "Wi-Fiアイコンを隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "sb_cell_alpha",
+   "title": "電波アイコンの不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "sb_cell_hide",
+   "title": "電波アイコンを隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "sb_signal_color",
+   "title": "Wi-Fi・電波の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "sb_batt_body_color",
+   "title": "電池の外枠の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "sb_batt_fill_color",
+   "title": "電池の残量バーの色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "sb_batt_pin_color",
+   "title": "電池の突起の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "sb_batt_inactive_color",
+   "title": "電池の空き部分の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "sb_batt_low_color",
+   "title": "電池が少ないときの色 (RRGGBB)",
+   "kind": "text",
+   "default": "FF3B30"
+  },
+  {
+   "key": "sb_batt_low_threshold",
+   "title": "少ないとみなす残量 (%)",
+   "kind": "slider",
+   "default": 20,
+   "min": 0,
+   "max": 50,
+   "step": 1
+  },
+  {
+   "key": "sb_batt_charge_color",
+   "title": "充電中の電池の色 (RRGGBB)",
+   "kind": "text",
+   "default": "34C759"
+  },
+  {
+   "key": "sb_batt_percent",
+   "title": "電池残量の数字",
+   "kind": "choice",
+   "default": "標準",
+   "options": [
+    "標準",
+    "表示",
+    "非表示"
+   ]
+  },
+  {
+   "key": "sb_batt_rounded",
+   "title": "電池の形",
+   "kind": "choice",
+   "default": "標準",
+   "options": [
+    "標準",
+    "丸く",
+    "四角く"
+   ]
+  },
+  {
+   "kind": "note",
+   "title": "【今日の通信量表示】traffic() で積算します（Wi-Fi+モバイル合算）。"
+  },
+  {
+   "key": "tr_on",
+   "title": "通信量表示を有効化",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "tr_format",
+   "title": "表示内容",
+   "kind": "choice",
+   "default": "今日の合計",
+   "options": [
+    "今日の合計",
+    "受信のみ",
+    "送信のみ",
+    "現在の速度",
+    "合計+速度"
+   ]
+  },
+  {
+   "key": "tr_pos",
+   "title": "表示位置",
+   "kind": "choice",
+   "default": "島の下",
+   "options": [
+    "島の下",
+    "島の右",
+    "ステータスバー中央"
+   ]
+  },
+  {
+   "key": "tr_x",
+   "title": "横位置の調整 (pt)",
+   "kind": "slider",
+   "default": 0,
+   "min": -200,
+   "max": 200,
+   "step": 1
+  },
+  {
+   "key": "tr_y",
+   "title": "縦位置の調整 (pt)",
+   "kind": "slider",
+   "default": 0,
+   "min": -20,
+   "max": 160,
+   "step": 1
+  },
+  {
+   "key": "tr_size",
+   "title": "文字サイズ (pt)",
+   "kind": "slider",
+   "default": 11,
+   "min": 8,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "key": "tr_color",
+   "title": "文字の色 (RRGGBB)",
+   "kind": "text",
+   "default": "FFFFFF"
+  },
+  {
+   "key": "tr_bg_color",
+   "title": "背景の色 (RRGGBB)",
+   "kind": "text",
+   "default": "000000"
+  },
+  {
+   "key": "tr_bg_alpha",
+   "title": "背景の不透明度 (%)",
+   "kind": "slider",
+   "default": 35,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "tr_corner",
+   "title": "背景の角丸 (pt)",
+   "kind": "slider",
+   "default": 8,
+   "min": 0,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "key": "tr_reset",
+   "title": "今日の通信量をリセット",
+   "kind": "action"
+  },
+  {
+   "key": "tr_state",
+   "title": "通信量の保存データ（触らないでください）",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "kind": "note",
+   "title": "【ロック画面】"
+  },
+  {
+   "key": "ls_on",
+   "title": "ロック画面設定を有効化",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "ls_clock_alpha",
+   "title": "時計の不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "ls_date_alpha",
+   "title": "日付の不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "ls_quick_alpha",
+   "title": "ライト・カメラボタンの不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "ls_quick_hide",
+   "title": "ライト・カメラボタンを隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "ls_lock_hide",
+   "title": "Face IDの錠アイコンを隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "ls_lock_color",
+   "title": "錠アイコンの色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "ls_lock_scale",
+   "title": "錠アイコンの大きさ (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 40,
+   "max": 180,
+   "step": 5
+  },
+  {
+   "key": "ls_lock_x",
+   "title": "錠アイコンの横位置 (pt)",
+   "kind": "slider",
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 2
+  },
+  {
+   "key": "ls_lock_y",
+   "title": "錠アイコンの縦位置 (pt)",
+   "kind": "slider",
+   "default": 0,
+   "min": -60,
+   "max": 600,
+   "step": 2
+  },
+  {
+   "key": "ls_sb_alpha",
+   "title": "ロック画面のステータスバー不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "kind": "note",
+   "title": "【Dock】列数などのレイアウトはAtriaと競合するため変更しません。"
+  },
+  {
+   "key": "dock_on",
+   "title": "Dock設定を有効化",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "dock_bg_alpha",
+   "title": "Dock背景の不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "dock_glass",
+   "title": "Dock背景のガラス",
+   "kind": "choice",
+   "default": "標準",
+   "options": [
+    "標準",
+    "除去",
+    "クリア",
+    "通常"
+   ]
+  },
+  {
+   "key": "dock_bg_color",
+   "title": "Dock背景の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "dock_corner_on",
+   "title": "Dock背景の角丸を変更する",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "dock_corner",
+   "title": "Dock背景の角丸 (pt)",
+   "kind": "slider",
+   "default": 30,
+   "min": 0,
+   "max": 60,
+   "step": 1
+  },
+  {
+   "key": "dock_border_w",
+   "title": "Dock枠線の太さ (pt)",
+   "kind": "slider",
+   "default": 0,
+   "min": 0,
+   "max": 5,
+   "step": 0.5
+  },
+  {
+   "key": "dock_border_color",
+   "title": "Dock枠線の色 (RRGGBB)",
+   "kind": "text",
+   "default": "FFFFFF"
+  },
+  {
+   "key": "dock_shadow_on",
+   "title": "Dockの影を変更する",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "dock_shadow_op",
+   "title": "Dockの影の濃さ (%)",
+   "kind": "slider",
+   "default": 35,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "dock_shadow_radius",
+   "title": "Dockの影のぼかし (pt)",
+   "kind": "slider",
+   "default": 12,
+   "min": 0,
+   "max": 40,
+   "step": 1
+  },
+  {
+   "key": "dock_search_hide",
+   "title": "検索ピルを隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "kind": "note",
+   "title": "【バッジ】"
+  },
+  {
+   "key": "badge_on",
+   "title": "バッジ設定を有効化",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "badge_color",
+   "title": "バッジ背景の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "badge_text_color",
+   "title": "バッジ数字の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "badge_alpha",
+   "title": "バッジの不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "badge_dot",
+   "title": "数字を隠してドット化する",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "badge_scale",
+   "title": "バッジの大きさ (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 40,
+   "max": 160,
+   "step": 5
+  },
+  {
+   "key": "badge_x",
+   "title": "バッジの横位置 (pt)",
+   "kind": "slider",
+   "default": 0,
+   "min": -20,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "key": "badge_y",
+   "title": "バッジの縦位置 (pt)",
+   "kind": "slider",
+   "default": 0,
+   "min": -20,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "kind": "note",
+   "title": "【フォルダ】"
+  },
+  {
+   "key": "folder_on",
+   "title": "フォルダ設定を有効化",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "folder_closed_alpha",
+   "title": "閉じたフォルダ背景の不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "folder_open_alpha",
+   "title": "開いたフォルダ背景の不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "folder_glass_remove",
+   "title": "閉じたフォルダのガラスを除去",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "folder_corner_on",
+   "title": "フォルダ背景の角丸を変更する",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "folder_corner",
+   "title": "フォルダ背景の角丸 (pt)",
+   "kind": "slider",
+   "default": 24,
+   "min": 0,
+   "max": 60,
+   "step": 1
+  },
+  {
+   "key": "folder_mini_alpha",
+   "title": "フォルダ内ミニアイコンの不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "folder_name_hide",
+   "title": "フォルダ名を隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "kind": "note",
+   "title": "【アイコン名】"
+  },
+  {
+   "key": "label_on",
+   "title": "アイコン名設定を有効化",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "label_home_alpha",
+   "title": "ホーム画面の名前の不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "label_dock_alpha",
+   "title": "Dock内の名前の不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "label_home_hide",
+   "title": "ホーム画面の名前を隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "label_dock_hide",
+   "title": "Dock内の名前を隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "label_color",
+   "title": "ホーム画面の名前の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "label_dock_color",
+   "title": "Dock内の名前の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "label_shadow_on",
+   "title": "名前の影を変更する",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "label_shadow_color",
+   "title": "名前の影の色 (RRGGBB)",
+   "kind": "text",
+   "default": "000000"
+  },
+  {
+   "key": "label_shadow_op",
+   "title": "名前の影の濃さ (%)",
+   "kind": "slider",
+   "default": 60,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "label_shadow_radius",
+   "title": "名前の影のぼかし (pt)",
+   "kind": "slider",
+   "default": 3,
+   "min": 0,
+   "max": 10,
+   "step": 0.5
+  },
+  {
+   "key": "label_widget_hide",
+   "title": "ウィジェット名を隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "kind": "note",
+   "title": "【ホームバー】アプリ内は対象外です。"
+  },
+  {
+   "key": "bar_on",
+   "title": "ホームバー設定を有効化",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "bar_home_alpha",
+   "title": "ホーム画面バーの不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "bar_lock_alpha",
+   "title": "ロック画面バーの不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "bar_home_hide",
+   "title": "ホーム画面バーを隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "bar_lock_hide",
+   "title": "ロック画面バーを隠す",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "bar_color",
+   "title": "ホームバーの色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "bar_thick",
+   "title": "ホームバーの太さ (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 20,
+   "max": 300,
+   "step": 5
+  },
+  {
+   "kind": "note",
+   "title": "【Dynamic Island】Live Activity表示中にも再適用します。"
+  },
+  {
+   "key": "di_on",
+   "title": "Dynamic Island設定を有効化",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "di_alpha",
+   "title": "島の背景の不透明度 (%)",
+   "kind": "slider",
+   "default": 100,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "di_glass",
+   "title": "島のガラス",
+   "kind": "choice",
+   "default": "標準",
+   "options": [
+    "標準",
+    "クリア",
+    "通常",
+    "除去"
+   ]
+  },
+  {
+   "key": "di_glow_on",
+   "title": "島の枠グロー（影）を有効化",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "di_glow_color",
+   "title": "グローの色 (RRGGBB)",
+   "kind": "text",
+   "default": "64D2FF"
+  },
+  {
+   "key": "di_glow_strength",
+   "title": "グローの強さ (%)",
+   "kind": "slider",
+   "default": 60,
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "key": "di_glow_radius",
+   "title": "グローのぼかし (pt)",
+   "kind": "slider",
+   "default": 16,
+   "min": 0,
+   "max": 40,
+   "step": 1
+  },
+  {
+   "key": "di_border_w",
+   "title": "島の枠線の太さ (pt)",
+   "kind": "slider",
+   "default": 0,
+   "min": 0,
+   "max": 5,
+   "step": 0.5
+  },
+  {
+   "key": "di_border_color",
+   "title": "島の枠線の色 (RRGGBB)",
+   "kind": "text",
+   "default": "FFFFFF"
+  },
+  {
+   "key": "di_charge_color",
+   "title": "充電中のグロー・枠の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "di_play_color",
+   "title": "再生中のグロー・枠の色 (RRGGBB)",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "di_priority",
+   "title": "色連動の優先順位",
+   "kind": "choice",
+   "default": "充電優先",
+   "options": [
+    "充電優先",
+    "再生優先"
+   ]
+  }
+ ],
+ "script": "// RightBerry Appearance 0.1.0 - original implementation.\n// Display customization for SpringBoard: status bar, lock screen, Dock,\n// badges, folders, icon labels, home bar, Dynamic Island, traffic meter.\n// No external requests. Every category can be turned off and restores\n// what it changed; missing classes disable only that item (logged once).\n\nconst DEFAULTS = {\"sb_on\": true, \"sb_clock_color\": \"\", \"sb_clock_target\": \"時計のみ\", \"sb_clock_alpha\": 100, \"sb_carrier_hide\": false, \"sb_wifi_alpha\": 100, \"sb_wifi_hide\": false, \"sb_cell_alpha\": 100, \"sb_cell_hide\": false, \"sb_signal_color\": \"\", \"sb_batt_body_color\": \"\", \"sb_batt_fill_color\": \"\", \"sb_batt_pin_color\": \"\", \"sb_batt_inactive_color\": \"\", \"sb_batt_low_color\": \"FF3B30\", \"sb_batt_low_threshold\": 20, \"sb_batt_charge_color\": \"34C759\", \"sb_batt_percent\": \"標準\", \"sb_batt_rounded\": \"標準\", \"tr_on\": false, \"tr_format\": \"今日の合計\", \"tr_pos\": \"島の下\", \"tr_x\": 0, \"tr_y\": 0, \"tr_size\": 11, \"tr_color\": \"FFFFFF\", \"tr_bg_color\": \"000000\", \"tr_bg_alpha\": 35, \"tr_corner\": 8, \"tr_state\": \"\", \"ls_on\": true, \"ls_clock_alpha\": 100, \"ls_date_alpha\": 100, \"ls_quick_alpha\": 100, \"ls_quick_hide\": false, \"ls_lock_hide\": false, \"ls_lock_color\": \"\", \"ls_lock_scale\": 100, \"ls_lock_x\": 0, \"ls_lock_y\": 0, \"ls_sb_alpha\": 100, \"dock_on\": true, \"dock_bg_alpha\": 100, \"dock_glass\": \"標準\", \"dock_bg_color\": \"\", \"dock_corner_on\": false, \"dock_corner\": 30, \"dock_border_w\": 0, \"dock_border_color\": \"FFFFFF\", \"dock_shadow_on\": false, \"dock_shadow_op\": 35, \"dock_shadow_radius\": 12, \"dock_search_hide\": false, \"badge_on\": true, \"badge_color\": \"\", \"badge_text_color\": \"\", \"badge_alpha\": 100, \"badge_dot\": false, \"badge_scale\": 100, \"badge_x\": 0, \"badge_y\": 0, \"folder_on\": true, \"folder_closed_alpha\": 100, \"folder_open_alpha\": 100, \"folder_glass_remove\": false, \"folder_corner_on\": false, \"folder_corner\": 24, \"folder_mini_alpha\": 100, \"folder_name_hide\": false, \"label_on\": true, \"label_home_alpha\": 100, \"label_dock_alpha\": 100, \"label_home_hide\": false, \"label_dock_hide\": false, \"label_color\": \"\", \"label_dock_color\": \"\", \"label_shadow_on\": false, \"label_shadow_color\": \"000000\", \"label_shadow_op\": 60, \"label_shadow_radius\": 3, \"label_widget_hide\": false, \"bar_on\": true, \"bar_home_alpha\": 100, \"bar_lock_alpha\": 100, \"bar_home_hide\": false, \"bar_lock_hide\": false, \"bar_color\": \"\", \"bar_thick\": 100, \"di_on\": true, \"di_alpha\": 100, \"di_glass\": \"標準\", \"di_glow_on\": false, \"di_glow_color\": \"64D2FF\", \"di_glow_strength\": 60, \"di_glow_radius\": 16, \"di_border_w\": 0, \"di_border_color\": \"FFFFFF\", \"di_charge_color\": \"\", \"di_play_color\": \"\", \"di_priority\": \"充電優先\"};\nlet enabled = true;\nconst loggedOnce = {};\nfunction logOnce(key, msg) { if (!loggedOnce[key]) { loggedOnce[key] = 1; log(\"RightBerryAppearance:\", msg); } }\nfunction safe(label, fn) { try { return fn(); } catch (e) { logOnce(label, label + \" failed: \" + e); return null; } }\nfunction P(k) { const v = pref(k); return (v === undefined || v === null) ? DEFAULTS[k] : v; }\nfunction num(k) { const v = Number(P(k)); return isNaN(v) ? Number(DEFAULTS[k] || 0) : v; }\nfunction on(k) { return enabled && !!P(k); }\n\nconst UIColor = cls(\"UIColor\");\nfunction colorOf(hex, alpha) {\n  if (!UIColor || !hex) return null;\n  const s = String(hex).replace(/^#/, \"\").trim();\n  if (!/^[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/.test(s)) return null;\n  const r = parseInt(s.slice(0, 2), 16) / 255, g = parseInt(s.slice(2, 4), 16) / 255,\n        b = parseInt(s.slice(4, 6), 16) / 255;\n  let a = (alpha === undefined || alpha === null) ? 1 : alpha;\n  if (s.length === 8 && (alpha === undefined || alpha === null)) a = parseInt(s.slice(6, 8), 16) / 255;\n  return UIColor.colorWithRed_green_blue_alpha_(r, g, b, a);\n}\nfunction className(o) { return safe(\"className\", () => String(o.className())) || \"\"; }\nfunction subviews(o) { return safe(\"subviews\", () => o.subviews()) || []; }\nfunction descendants(o, depth, out) {\n  out = out || []; if (!o || depth < 0) return out;\n  for (const s of subviews(o)) { out.push(s); descendants(s, depth - 1, out); }\n  return out;\n}\nfunction ancestors(o) {\n  const out = []; let v = o;\n  for (let i = 0; i < 10 && v; i++) { v = safe(\"superview\", () => v.superview()); if (v) out.push(v); }\n  return out;\n}\nfunction inDock(v) { return ancestors(v).some(a => className(a).indexOf(\"Dock\") >= 0); }\nfunction kvc(o, key) { return safe(\"kvc:\" + key, () => o.valueForKey_(key)); }\nfunction callIf(o, sel, arg) {\n  if (!o) return null;\n  const m = sel.replace(/:/g, \"_\");\n  if (o[m]) return safe(sel, () => (arg === undefined ? o[m]() : o[m](arg)));\n  return null;\n}\n\n// Original-value records so OFF restores exactly what we changed.\nconst records = [];\nfunction record(v) {\n  for (const r of records) if (r.o === v) return r;\n  const r = { o: v, alpha: safe(\"alpha\", () => v.alpha()), hidden: safe(\"hidden\", () => v.isHidden()),\n              bg: safe(\"bg\", () => v.backgroundColor()), tint: safe(\"tint\", () => v.tintColor()),\n              textColor: safe(\"tc\", () => v.textColor ? v.textColor() : null), glassRemoved: false };\n  const l = safe(\"layer\", () => v.layer());\n  if (l) { r.corner = safe(\"corner\", () => l.cornerRadius()); r.borderW = safe(\"bw\", () => l.borderWidth());\n           r.borderC = safe(\"bc\", () => l.borderColor()); r.shadowOp = safe(\"so\", () => l.shadowOpacity());\n           r.shadowR = safe(\"sr\", () => l.shadowRadius()); r.shadowC = safe(\"sc\", () => l.shadowColor()); }\n  records.push(r); return r;\n}\nfunction restoreView(v) {\n  const r = records.find(x => x.o === v); if (!r) return;\n  safe(\"restore\", () => {\n    if (r.alpha !== null && r.alpha !== undefined) v.setAlpha_(r.alpha);\n    if (r.hidden !== null && r.hidden !== undefined) v.setHidden_(!!r.hidden);\n    if (r.bg) v.setBackgroundColor_(r.bg);\n    if (r.tint) v.setTintColor_(r.tint);\n    if (r.textColor && v.setTextColor_) v.setTextColor_(r.textColor);\n    const l = v.layer();\n    if (l) {\n      if (r.corner !== null && r.corner !== undefined) l.setCornerRadius_(r.corner);\n      if (r.borderW !== null && r.borderW !== undefined) l.setBorderWidth_(r.borderW);\n      if (r.borderC) l.setBorderColor_(r.borderC);\n      if (r.shadowOp !== null && r.shadowOp !== undefined) l.setShadowOpacity_(r.shadowOp);\n      if (r.shadowR !== null && r.shadowR !== undefined) l.setShadowRadius_(r.shadowR);\n      if (r.shadowC) l.setShadowColor_(r.shadowC);\n      l.setValue_forKeyPath_(1, \"transform.scale\");\n      l.setValue_forKeyPath_(0, \"transform.translation.x\");\n      l.setValue_forKeyPath_(0, \"transform.translation.y\");\n      l.setValue_forKeyPath_(1, \"transform.scale.y\");\n    }\n    if (r.glassRemoved) { callIf(v, \"sbh_applyDockGlass\"); callIf(v, \"sbh_applyGlass\"); r.glassRemoved = false; }\n  });\n}\nfunction restoreAll() { for (const r of records.slice()) restoreView(r.o); }\nfunction setAlphaRate(v, rate) { const r = record(v); if (r.alpha !== null && r.alpha !== undefined) v.setAlpha_(r.alpha * rate); }\nfunction applyGlass(v, mode) {\n  if (!v || mode === \"標準\") return;\n  const r = record(v);\n  const has = callIf(v, \"sbh_hasGlass\");\n  if (mode === \"除去\") { if (has) { callIf(v, \"sbh_removeGlass\"); r.glassRemoved = true; } }\n  else if (mode === \"クリア\") { callIf(v, \"sbh_applyClearGlass\"); r.glassRemoved = false; }\n  else if (mode === \"通常\") { callIf(v, \"sbh_applyGlass\"); r.glassRemoved = false; }\n}\nfunction layerStyle(v, cornerOn, corner, borderW, borderColor, shadowOn, shadowOp, shadowR, shadowColor) {\n  const l = safe(\"layer\", () => v.layer()); if (!l) return;\n  record(v);\n  if (cornerOn) { l.setCornerRadius_(corner); l.setMasksToBounds_(true); }\n  if (borderW > 0) { l.setBorderWidth_(borderW); const c = colorOf(borderColor); if (c) l.setBorderColor_(c.CGColor()); }\n  if (shadowOn) { l.setShadowOpacity_(shadowOp / 100); l.setShadowRadius_(shadowR);\n                  l.setShadowOffset_([0, 0]); const c = colorOf(shadowColor); if (c) l.setShadowColor_(c.CGColor()); }\n}\nfunction batteryInfo() {\n  return safe(\"battery\", () => {\n    const d = cls(\"UIDevice\").currentDevice();\n    d.setBatteryMonitoringEnabled_(true);\n    return { level: d.batteryLevel() * 100, state: d.batteryState() }; // 2=charging 3=full\n  }) || { level: 100, state: 0 };\n}\nfunction isPlaying() {\n  return !!safe(\"playing\", () => cls(\"SBMediaController\").sharedInstance().isPlaying());\n}\n\n// ---------- status bar ----------\nfunction applyStatusBar() {\n  if (!on(\"sb_on\")) return;\n  safe(\"sb-clock\", () => {\n    const col = colorOf(P(\"sb_clock_color\"));\n    const rate = num(\"sb_clock_alpha\") / 100;\n    for (const cn of [\"STUIStatusBarStringView\", \"_UIStatusBarStringView\"]) {\n      if (!cls(cn)) continue;\n      for (const v of views(cn)) {\n        const t = safe(\"text\", () => v.text ? String(v.text()) : \"\") || \"\";\n        const isClock = /\\d{1,2}:\\d{2}/.test(t);\n        if (P(\"sb_clock_target\") === \"時計のみ\" && !isClock) continue;\n        record(v); setAlphaRate(v, rate);\n        if (col && v.setTextColor_) v.setTextColor_(col);\n      }\n    }\n  });\n  safe(\"sb-carrier\", () => {\n    if (!P(\"sb_carrier_hide\") || !cls(\"STUIStatusBar\")) return;\n    for (const bar of views(\"STUIStatusBar\")) {\n      const d = safe(\"data\", () => bar.currentData() || bar.currentAggregatedData());\n      const ce = d && safe(\"ce\", () => d.cellularEntry());\n      const carrier = ce && safe(\"carrier\", () => String(ce.string()));\n      if (!carrier) continue;\n      for (const v of views(\"STUIStatusBarStringView\")) {\n        if (safe(\"t\", () => String(v.text())) === carrier) { record(v); v.setHidden_(true); }\n      }\n    }\n  });\n  safe(\"sb-signal\", () => {\n    const col = colorOf(P(\"sb_signal_color\"));\n    const groups = [\n      { names: [\"STUIStatusBarWifiSignalView\", \"_UIStatusBarWifiSignalView\"], rate: num(\"sb_wifi_alpha\") / 100, hide: !!P(\"sb_wifi_hide\") },\n      { names: [\"STUIStatusBarCellularSignalView\", \"STUIStatusBarCellularSmallSignalView\",\n                \"STUIStatusBarCellularFlatSignalView\", \"_UIStatusBarCellularSignalView\"],\n        rate: num(\"sb_cell_alpha\") / 100, hide: !!P(\"sb_cell_hide\") },\n    ];\n    for (const g of groups) for (const cn of g.names) {\n      if (!cls(cn)) continue;\n      for (const v of views(cn)) { record(v); v.setHidden_(g.hide); setAlphaRate(v, g.rate); if (col) v.setTintColor_(col); }\n    }\n  });\n  safe(\"sb-battery\", () => {\n    const info = batteryInfo();\n    let fill = colorOf(P(\"sb_batt_fill_color\"));\n    if (info.state === 2 || info.state === 3) fill = colorOf(P(\"sb_batt_charge_color\")) || fill;\n    else if (info.level <= num(\"sb_batt_low_threshold\")) fill = colorOf(P(\"sb_batt_low_color\")) || fill;\n    for (const cn of [\"_UIBatteryView\", \"STUIStatusBarBatteryView\", \"STUIStatusBarStaticBatteryView\"]) {\n      if (!cls(cn)) continue;\n      for (const v of views(cn)) {\n        record(v);\n        const body = colorOf(P(\"sb_batt_body_color\")); if (body) callIf(v, \"setBodyColor:\", body);\n        const pin = colorOf(P(\"sb_batt_pin_color\")); if (pin) callIf(v, \"setPinColor:\", pin);\n        const inactive = colorOf(P(\"sb_batt_inactive_color\")); if (inactive) callIf(v, \"setInactiveColor:\", inactive);\n        if (fill) callIf(v, \"setFillColor:\", fill);\n        if (P(\"sb_batt_percent\") !== \"標準\") callIf(v, \"setShowsPercentage:\", P(\"sb_batt_percent\") === \"表示\" ? 1 : 0);\n        if (P(\"sb_batt_rounded\") !== \"標準\") callIf(v, \"setRounded:\", P(\"sb_batt_rounded\") === \"丸く\" ? 1 : 0);\n      }\n    }\n  });\n}\n\n// ---------- lock screen ----------\nfunction applyLockScreen() {\n  if (!on(\"ls_on\")) return;\n  safe(\"ls-date\", () => {\n    if (!cls(\"SBFLockScreenDateView\")) return;\n    for (const v of views(\"SBFLockScreenDateView\"))\n      safe(\"ls-date2\", () => v.call(\"setTimeAlpha:subtitleAlpha:\", num(\"ls_clock_alpha\") / 100, num(\"ls_date_alpha\") / 100));\n  });\n  safe(\"ls-quick\", () => {\n    if (!cls(\"CSQuickActionsView\")) return;\n    for (const v of views(\"CSQuickActionsView\")) {\n      record(v); v.setHidden_(!!P(\"ls_quick_hide\")); setAlphaRate(v, num(\"ls_quick_alpha\") / 100);\n    }\n  });\n  safe(\"ls-lock\", () => {\n    for (const cn of [\"SBUIProudLockIconView\", \"BKUIPearlPillContainerView\"]) {\n      if (!cls(cn)) continue;\n      for (const v of views(cn)) {\n        record(v); v.setHidden_(!!P(\"ls_lock_hide\"));\n        const l = safe(\"layer\", () => v.layer());\n        if (l) { l.setValue_forKeyPath_(num(\"ls_lock_x\"), \"transform.translation.x\");\n                 l.setValue_forKeyPath_(num(\"ls_lock_y\"), \"transform.translation.y\");\n                 l.setValue_forKeyPath_(num(\"ls_lock_scale\") / 100, \"transform.scale\"); }\n        const col = colorOf(P(\"ls_lock_color\"));\n        if (col) { if (!callIf(v, \"setContentColor:\", col)) v.setTintColor_(col); }\n      }\n    }\n  });\n}\n\n// ---------- Dock ----------\nfunction dockPlates() {\n  const plates = [];\n  const roots = [];\n  for (const cn of [\"SBDockView\", \"SBFloatingDockPlatterView\", \"SBFloatingDockView\"])\n    if (cls(cn)) for (const v of views(cn)) roots.push(v);\n  for (const root of roots) {\n    let found = descendants(root, 4).filter(v => {\n      const n = className(v);\n      return /(Background|Material|VisualEffect|Platter|Backdrop)/.test(n) && n.indexOf(\"Icon\") < 0;\n    });\n    if (!found.length) { const bg = safe(\"dockbg\", () => root.backgroundView && root.backgroundView()); if (bg) found = [bg]; }\n    for (const f of found) plates.push(f);\n    plates.push(root); // glass operations target the root/background\n  }\n  return plates;\n}\nfunction applyDock() {\n  if (!on(\"dock_on\")) return;\n  safe(\"dock\", () => {\n    const plates = dockPlates();\n    if (!plates.length) { logOnce(\"dock-none\", \"Dock view not found\"); return; }\n    for (const v of plates) {\n      record(v);\n      applyGlass(v, P(\"dock_glass\"));\n      const isRoot = /SBDockView|SBFloatingDock/.test(className(v));\n      if (!isRoot) { // never fade the root: icons live inside it\n        setAlphaRate(v, num(\"dock_bg_alpha\") / 100);\n        const col = colorOf(P(\"dock_bg_color\")); if (col) v.setBackgroundColor_(col);\n        layerStyle(v, !!P(\"dock_corner_on\"), num(\"dock_corner\"), num(\"dock_border_w\"), P(\"dock_border_color\"),\n                   !!P(\"dock_shadow_on\"), num(\"dock_shadow_op\"), num(\"dock_shadow_radius\"), \"000000\");\n      }\n    }\n    if (P(\"dock_search_hide\") && cls(\"SBHSearchPillView\"))\n      for (const v of views(\"SBHSearchPillView\")) {\n        const c = safe(\"pill\", () => v.contentContainerView && v.contentContainerView());\n        if (c) { record(c); c.setHidden_(true); }\n      }\n  });\n}\n\n// ---------- badges ----------\nfunction applyBadges() {\n  if (!on(\"badge_on\") || !cls(\"SBIconBadgeView\")) return;\n  safe(\"badge\", () => {\n    const col = colorOf(P(\"badge_color\"));\n    const tcol = colorOf(P(\"badge_text_color\"));\n    for (const v of views(\"SBIconBadgeView\")) {\n      record(v);\n      setAlphaRate(v, num(\"badge_alpha\") / 100);\n      if (col) callIf(v, \"setOverrideBadgeBackgroundColor:\", col);\n      const tv = kvc(v, \"textView\");\n      if (tv) { record(tv); tv.setHidden_(!!P(\"badge_dot\")); if (tcol && tv.setTextColor_) tv.setTextColor_(tcol); }\n      const l = safe(\"layer\", () => v.layer());\n      if (l) { l.setValue_forKeyPath_(num(\"badge_scale\") / 100, \"transform.scale\");\n               l.setValue_forKeyPath_(num(\"badge_x\"), \"transform.translation.x\");\n               l.setValue_forKeyPath_(num(\"badge_y\"), \"transform.translation.y\"); }\n    }\n  });\n}\n\n// ---------- folders ----------\nfunction applyFolders() {\n  if (!on(\"folder_on\")) return;\n  safe(\"folder\", () => {\n    for (const cn of [\"SBFolderIconBackgroundView\", \"SBHFolderIconBackgroundView\"])\n      if (cls(cn)) for (const v of views(cn)) {\n        record(v); setAlphaRate(v, num(\"folder_closed_alpha\") / 100);\n        layerStyle(v, !!P(\"folder_corner_on\"), num(\"folder_corner\"), 0, null, false, 0, 0, null);\n      }\n    for (const cn of [\"SBFolderBackgroundView\", \"SBHFolderBackgroundView\"])\n      if (cls(cn)) for (const v of views(cn)) {\n        record(v); setAlphaRate(v, num(\"folder_open_alpha\") / 100);\n        layerStyle(v, !!P(\"folder_corner_on\"), num(\"folder_corner\"), 0, null, false, 0, 0, null);\n      }\n    if (cls(\"SBFolderIconImageView\"))\n      for (const v of views(\"SBFolderIconImageView\")) {\n        record(v);\n        if (P(\"folder_glass_remove\")) applyGlass(v, \"除去\");\n        const ev = safe(\"effect\", () => v.effectView && v.effectView());\n        if (ev) { record(ev); setAlphaRate(ev, num(\"folder_mini_alpha\") / 100); }\n      }\n  });\n}\n\n// ---------- icon labels ----------\nfunction labelViewOf(iconView) {\n  return safe(\"label\", () => iconView.labelView && iconView.labelView()) || kvc(iconView, \"_labelView\");\n}\nfunction applyLabels() {\n  if (!on(\"label_on\") || !cls(\"SBIconView\")) return;\n  safe(\"label\", () => {\n    for (const v of views(\"SBIconView\")) {\n      const lv = labelViewOf(v); if (!lv) continue;\n      const iconCls = safe(\"iconcls\", () => className(v.icon && v.icon())) || \"\";\n      record(lv);\n      if (P(\"label_widget_hide\") && iconCls.indexOf(\"Widget\") >= 0) { lv.setHidden_(true); continue; }\n      if (P(\"folder_name_hide\") && iconCls.indexOf(\"Folder\") >= 0) { lv.setHidden_(true); continue; }\n      const dock = inDock(v);\n      lv.setHidden_(dock ? !!P(\"label_dock_hide\") : !!P(\"label_home_hide\"));\n      const col = colorOf(dock ? P(\"label_dock_color\") : P(\"label_color\"));\n      if (col && lv.setTextColor_) lv.setTextColor_(col);\n      if (P(\"label_shadow_on\")) {\n        const l = safe(\"layer\", () => lv.layer());\n        if (l) { l.setShadowOpacity_(num(\"label_shadow_op\") / 100); l.setShadowRadius_(num(\"label_shadow_radius\"));\n                 l.setShadowOffset_([0, 1]); const sc = colorOf(P(\"label_shadow_color\")); if (sc) l.setShadowColor_(sc.CGColor()); }\n      }\n    }\n  });\n}\n\n// ---------- home bar ----------\nfunction applyHomeBar() {\n  if (!on(\"bar_on\")) return;\n  safe(\"bar\", () => {\n    const col = colorOf(P(\"bar_color\"));\n    const groups = [\n      { cn: \"SBHomeGrabberView\", hide: !!P(\"bar_home_hide\") },\n      { cn: \"CSHomeAffordanceView\", hide: !!P(\"bar_lock_hide\") },\n    ];\n    for (const g of groups) {\n      if (!cls(g.cn)) continue;\n      for (const v of views(g.cn)) {\n        record(v); v.setHidden_(g.hide);\n        if (col) { v.setTintColor_(col); for (const s of descendants(v, 3)) { record(s); s.setBackgroundColor_(col); } }\n        const l = safe(\"layer\", () => v.layer());\n        if (l) l.setValue_forKeyPath_(num(\"bar_thick\") / 100, \"transform.scale.y\");\n      }\n    }\n  });\n}\n\n// ---------- Dynamic Island ----------\nfunction islandKeyLines() {\n  const out = [];\n  if (!cls(\"SBSystemApertureContainerView\")) return out;\n  for (const c of views(\"SBSystemApertureContainerView\")) {\n    for (const key of [\"_lightBkgKeyLineView\", \"_darkBkgKeyLineView\"]) {\n      const v = kvc(c, key); if (v) out.push(v);\n    }\n  }\n  return out;\n}\nlet islandApplying = false;\nfunction applyIsland() {\n  if (!on(\"di_on\") || islandApplying) return;\n  islandApplying = true;\n  safe(\"island\", () => {\n    const lines = islandKeyLines();\n    if (!lines.length) { logOnce(\"di-none\", \"Dynamic Island key-line views not found\"); return; }\n    let glowHex = P(\"di_glow_color\"), borderHex = P(\"di_border_color\");\n    const charge = P(\"di_charge_color\"), play = P(\"di_play_color\");\n    const info = batteryInfo(), playing = isPlaying();\n    const charging = info.state === 2 || info.state === 3;\n    const order = P(\"di_priority\") === \"再生優先\"\n      ? [[playing, play], [charging, charge]] : [[charging, charge], [playing, play]];\n    for (const [cond, hex] of order) if (cond && hex) { glowHex = hex; borderHex = hex; break; }\n    for (const v of lines) {\n      record(v);\n      applyGlass(v, P(\"di_glass\"));\n      setAlphaRate(v, num(\"di_alpha\") / 100);\n      layerStyle(v, false, 0, num(\"di_border_w\"), borderHex,\n                 !!P(\"di_glow_on\"), num(\"di_glow_strength\"), num(\"di_glow_radius\"), glowHex);\n    }\n  });\n  islandApplying = false;\n}\n\n// ---------- traffic meter ----------\nlet trafficLabel = null, lastTraffic = null, lastTrafficAt = 0;\nfunction fmtBytes(n) {\n  if (n < 1024) return Math.round(n) + \" B\";\n  if (n < 1048576) return (n / 1024).toFixed(1) + \" KB\";\n  if (n < 1073741824) return (n / 1048576).toFixed(1) + \" MB\";\n  return (n / 1073741824).toFixed(2) + \" GB\";\n}\nfunction trafficState(rx, tx) {\n  const today = new Date().toDateString();\n  const parts = String(P(\"tr_state\") || \"\").split(\"|\");\n  let baseRx = Number(parts[1]), baseTx = Number(parts[2]);\n  if (parts[0] !== today || isNaN(baseRx) || isNaN(baseTx) || rx < baseRx || tx < baseTx) {\n    baseRx = rx; baseTx = tx;\n    safe(\"tr-save\", () => setPref(\"tr_state\", [today, baseRx, baseTx].join(\"|\")));\n  }\n  return { rx: Math.max(0, rx - baseRx), tx: Math.max(0, tx - baseTx) };\n}\nfunction ensureTrafficLabel() {\n  if (trafficLabel) return trafficLabel;\n  return safe(\"tr-label\", () => {\n    const UILabel = cls(\"UILabel\"); if (!UILabel) return null;\n    let host = null;\n    if (cls(\"SBSystemApertureContainerView\")) {\n      const c = views(\"SBSystemApertureContainerView\")[0];\n      if (c) host = safe(\"host\", () => c.superview());\n    }\n    if (!host && cls(\"STUIStatusBarStringView\")) {\n      const s = views(\"STUIStatusBarStringView\")[0];\n      if (s) host = safe(\"host2\", () => s.superview());\n    }\n    if (!host) { logOnce(\"tr-host\", \"traffic label host not found\"); return null; }\n    const label = UILabel.alloc().initWithFrame_([0, 0, 160, 22]);\n    label.setTextAlignment_(1);\n    label.setUserInteractionEnabled_(false);\n    label.setClipsToBounds_(true);\n    host.addSubview_(label);\n    trafficLabel = label;\n    return label;\n  });\n}\nfunction trafficTick() {\n  if (!on(\"tr_on\")) { if (trafficLabel) safe(\"tr-hide\", () => trafficLabel.setHidden_(true)); return; }\n  safe(\"traffic\", () => {\n    const label = ensureTrafficLabel(); if (!label) return;\n    const t = traffic(); if (!t) return;\n    const rx = Number(t[0]), tx = Number(t[1]);\n    const now = Date.now();\n    let speed = 0;\n    if (lastTraffic && now > lastTrafficAt)\n      speed = Math.max(0, (rx + tx - lastTraffic) * 1000 / (now - lastTrafficAt));\n    lastTraffic = rx + tx; lastTrafficAt = now;\n    const today = trafficState(rx, tx);\n    const f = P(\"tr_format\");\n    let text = \"\";\n    if (f === \"受信のみ\") text = \"↓ \" + fmtBytes(today.rx);\n    else if (f === \"送信のみ\") text = \"↑ \" + fmtBytes(today.tx);\n    else if (f === \"現在の速度\") text = fmtBytes(speed) + \"/s\";\n    else if (f === \"合計+速度\") text = fmtBytes(today.rx + today.tx) + \" · \" + fmtBytes(speed) + \"/s\";\n    else text = \"↓\" + fmtBytes(today.rx) + \" ↑\" + fmtBytes(today.tx);\n    const w = device.width || 390;\n    const pos = P(\"tr_pos\");\n    let x = w / 2 - 80, y = 52;\n    if (pos === \"島の右\") { x = w / 2 + 70; y = 14; }\n    if (pos === \"ステータスバー中央\") { y = 14; }\n    label.setFrame_([x + num(\"tr_x\"), y + num(\"tr_y\"), 160, 22]);\n    label.setHidden_(false);\n    label.setText_(text);\n    const UIFont = cls(\"UIFont\");\n    if (UIFont) label.setFont_(UIFont.systemFontOfSize_(num(\"tr_size\")));\n    const tc = colorOf(P(\"tr_color\")); if (tc) label.setTextColor_(tc);\n    const bg = colorOf(P(\"tr_bg_color\"), num(\"tr_bg_alpha\") / 100);\n    if (bg) label.setBackgroundColor_(bg);\n    const l = label.layer(); if (l) l.setCornerRadius_(num(\"tr_corner\"));\n  });\n}\n\n// ---------- apply / restore orchestration ----------\nlet applying = false;\nfunction applyAll(restoreFirst) {\n  if (applying) return;\n  if (!enabled) { restoreAll(); if (trafficLabel) safe(\"hide\", () => trafficLabel.setHidden_(true)); return; }\n  applying = true;\n  // On settings change, restore first so turning a category off (or\n  // clearing a color) returns it to stock, then re-apply enabled ones.\n  // Periodic re-apply skips the restore to avoid flicker.\n  if (restoreFirst) restoreAll();\n  applyStatusBar(); applyLockScreen(); applyDock(); applyBadges();\n  applyFolders(); applyLabels(); applyHomeBar(); applyIsland();\n  applying = false;\n  trafficTick();\n}\n\n// ---------- hooks (registered once, low frequency only) ----------\nsafe(\"hooks\", () => {\n  if (cls(\"SBIconView\")) hook(\"SBIconView\", \"setIconLabelAlpha:\", (self, orig, alpha) => {\n    if (!on(\"label_on\")) return orig(alpha);\n    const dock = safe(\"dock?\", () => inDock(self));\n    const hide = dock ? P(\"label_dock_hide\") : P(\"label_home_hide\");\n    const rate = (dock ? num(\"label_dock_alpha\") : num(\"label_home_alpha\")) / 100;\n    return orig(hide ? 0 : alpha * rate);\n  });\n  if (cls(\"SBFLockScreenDateView\")) hook(\"SBFLockScreenDateView\", \"setTimeAlpha:subtitleAlpha:\", (self, orig, t, s) => {\n    if (!on(\"ls_on\")) return orig(t, s);\n    return orig(t * num(\"ls_clock_alpha\") / 100, s * num(\"ls_date_alpha\") / 100);\n  });\n  if (cls(\"SBDashBoardStatusBarController\"))\n    hook(\"SBDashBoardStatusBarController\", \"setStatusBarAlpha:style:legibilitySettings:\", (self, orig, a, st, leg) => {\n      if (!on(\"ls_on\")) return orig(a, st, leg);\n      return orig(a * num(\"ls_sb_alpha\") / 100, st, leg);\n    });\n  for (const [cn, alphaKey, hideKey] of [[\"SBHomeGrabberView\", \"bar_home_alpha\", \"bar_home_hide\"],\n                                         [\"CSHomeAffordanceView\", \"bar_lock_alpha\", \"bar_lock_hide\"]]) {\n    if (!cls(cn)) continue;\n    hook(cn, \"setAlpha:\", (self, orig, a) => {\n      if (!on(\"bar_on\")) return orig(a);\n      return orig(P(hideKey) ? 0 : a * num(alphaKey) / 100);\n    });\n  }\n  if (cls(\"SBSystemApertureContainerView\")) {\n    hook(\"SBSystemApertureContainerView\", \"_updateShadowStyleIfNeeded\", (self, orig) => { const r = orig(); applyIsland(); return r; });\n    hook(\"SBSystemApertureContainerView\", \"setKeyLineMode:\", (self, orig, m) => { const r = orig(m); applyIsland(); return r; });\n  }\n});\n\nif (typeof onAction === \"function\") onAction(key => {\n  safe(\"action\", () => {\n    if (key === \"reset_all\") {\n      for (const k in DEFAULTS) if (k !== \"tr_state\") setPref(k, DEFAULTS[k]);\n      log(\"RightBerryAppearance: settings reset\");\n    } else if (key === \"tr_reset\") {\n      const t = traffic();\n      if (t) setPref(\"tr_state\", [new Date().toDateString(), Number(t[0]), Number(t[1])].join(\"|\"));\n      log(\"RightBerryAppearance: traffic reset\");\n    }\n    applyAll(true);\n  });\n});\n\nonPrefs(() => applyAll(true));\nonSwitch(state => { enabled = !!state; applyAll(true); });\nevery(5, () => applyAll(false));\nevery(1, trafficTick);\nafter(1, () => applyAll(false));\nlog(\"RightBerryAppearance loaded on\", device.model, \"iOS\", device.system);\n"
+}
