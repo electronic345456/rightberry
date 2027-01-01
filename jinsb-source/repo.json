@@ -1,0 +1,16 @@
+{
+ "name": "RightBerry",
+ "description": "RightBerryのjinsb用Tweakソース（日本語設定）。",
+ "packages": [
+  {
+   "id": "com.rightberry.appearance",
+   "name": "RightBerry Appearance",
+   "version": "0.1.0",
+   "author": "RightBerry",
+   "description": "ステータスバー・ロック画面・Dock・バッジ・フォルダ・アイコン名・ホームバー・Dynamic Islandの見た目を細かく設定できる日本語Tweak。今日の通信量表示付き。",
+   "section": "Appearance",
+   "file": "packages/com.rightberry.appearance-0.1.0.json",
+   "sha256": "857d98585898f101ff0858fe3ea99614cda1dffa3d66ee571702f80531352a78"
+  }
+ ]
+}
